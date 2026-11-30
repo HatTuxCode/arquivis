@@ -27,14 +27,14 @@ use glib::{KeyFile, KeyFileFlags};
 pub use omarchy::omarchy_is_present;
 
 const FILE_CHOOSER_KEY: &str = "org.freedesktop.impl.portal.FileChooser";
-const PORTAL_FILE: &str = "strata.portal";
-const SERVICE_FILE: &str = "org.freedesktop.impl.portal.desktop.strata.service";
-const STATE_DIRECTORY: &str = "strata/portal-install";
+const PORTAL_FILE: &str = "arquivis.portal";
+const SERVICE_FILE: &str = "org.freedesktop.impl.portal.desktop.arquivis.service";
+const STATE_DIRECTORY: &str = "arquivis/portal-install";
 const STATE_FILE: &str = "state.toml";
-const PORTAL_BACKEND_UNIT: &str = "dbus-:*-org.freedesktop.impl.portal.desktop.strata@*.service";
-const DESKTOP_ID: &str = "io.github.lgse.Strata.desktop";
-const FILE_MANAGER_SERVICE: &str = "io.github.lgse.Strata.FileManager1.service";
-const FILE_MANAGER_STATE_DIRECTORY: &str = "strata/file-manager-install";
+const PORTAL_BACKEND_UNIT: &str = "dbus-:*-org.freedesktop.impl.portal.desktop.arquivis@*.service";
+const DESKTOP_ID: &str = "io.github.hattuxcode.Arquivis.desktop";
+const FILE_MANAGER_SERVICE: &str = "io.github.hattuxcode.Arquivis.FileManager1.service";
+const FILE_MANAGER_STATE_DIRECTORY: &str = "arquivis/file-manager-install";
 const FILE_MANAGER_STATE_FILE: &str = "state.toml";
 const INODE_DIRECTORY: &str = "inode/directory";
 
@@ -54,7 +54,7 @@ pub fn install() -> Result<String, String> {
     require_runtime_integrations()?;
     let executable = crate::services::installed_executable().map_err(|error| {
         rust_i18n::t!(
-            "Could not locate the Strata executable: %{error}",
+            "Could not locate the Arquivis executable: %{error}",
             error = error
         )
         .into_owned()
@@ -64,7 +64,7 @@ pub fn install() -> Result<String, String> {
     dismiss_prompt_at(&context)?;
     let restart_warning = refresh_portals();
     Ok(format!(
-        "Installed Strata as the per-user file chooser.\nConfiguration: {}{}",
+        "Installed Arquivis as the per-user file chooser.\nConfiguration: {}{}",
         config.display(),
         restart_warning
     ))
@@ -77,12 +77,12 @@ pub fn uninstall() -> Result<String, String> {
     dismiss_prompt_at(&context)?;
     let restart_warning = refresh_portals();
     let edit_note = if preserved_edits {
-        "\nKept the remaining portal configuration and removed only Strata."
+        "\nKept the remaining portal configuration and removed only Arquivis."
     } else {
         ""
     };
     Ok(format!(
-        "Removed the per-user Strata file chooser integration.{edit_note}{restart_warning}"
+        "Removed the per-user Arquivis file chooser integration.{edit_note}{restart_warning}"
     ))
 }
 
@@ -90,7 +90,7 @@ pub fn install_file_manager() -> Result<String, String> {
     require_runtime_integrations()?;
     let executable = crate::services::installed_executable().map_err(|error| {
         rust_i18n::t!(
-            "Could not locate the Strata executable: %{error}",
+            "Could not locate the Arquivis executable: %{error}",
             error = error
         )
         .into_owned()
@@ -101,7 +101,7 @@ pub fn install_file_manager() -> Result<String, String> {
     set_default_file_manager()?;
     omarchy::install(&context, &executable)?;
     reload_dbus();
-    Ok("Installed Strata as the default file manager. Reveal and Open Containing Folder from other apps will now use Strata.".into())
+    Ok("Installed Arquivis as the default file manager. Reveal and Open Containing Folder from other apps will now use Arquivis.".into())
 }
 
 pub fn uninstall_file_manager() -> Result<String, String> {
@@ -120,10 +120,10 @@ pub fn uninstall_file_manager() -> Result<String, String> {
     reload_dbus();
     Ok(if let Some(restored) = restored {
         format!(
-            "Removed the Strata file manager integration. Restored the folder handler: {restored}."
+            "Removed the Arquivis file manager integration. Restored the folder handler: {restored}."
         )
     } else {
-        "Removed the Strata file manager integration. Your system default file manager will handle folders again.".into()
+        "Removed the Arquivis file manager integration. Your system default file manager will handle folders again.".into()
     })
 }
 
@@ -148,13 +148,13 @@ fn install_file_manager_at(
     let executable = secure_executable(executable)?;
     let executable = executable
         .to_str()
-        .ok_or_else(|| crate::i18n::tr("Strata must be installed at a UTF-8 path"))?;
+        .ok_or_else(|| crate::i18n::tr("Arquivis must be installed at a UTF-8 path"))?;
     if executable
         .chars()
         .any(|character| character.is_whitespace() || matches!(character, '\\' | '\'' | '"'))
     {
         return Err(crate::i18n::tr(
-            "The Strata executable path contains characters unsupported by D-Bus activation",
+            "The Arquivis executable path contains characters unsupported by D-Bus activation",
         ));
     }
 
@@ -172,8 +172,8 @@ fn install_file_manager_at(
         .into_owned());
     }
 
-    let service = include_str!("../../../data/io.github.lgse.Strata.FileManager1.service")
-        .replace("/usr/bin/strata", executable);
+    let service = include_str!("../../../data/io.github.hattuxcode.Arquivis.FileManager1.service")
+        .replace("/usr/bin/arquivis", executable);
     let state_directory = context.data_home.join(FILE_MANAGER_STATE_DIRECTORY);
     if read_file_manager_state(&state_directory)?.is_none() {
         let state = FileManagerInstallState {
@@ -522,7 +522,7 @@ pub fn refresh_stale_portal() -> Result<(), String> {
     let context = SetupContext::from_environment()?;
     let executable = crate::services::installed_executable().map_err(|error| {
         rust_i18n::t!(
-            "Could not locate the Strata executable: %{error}",
+            "Could not locate the Arquivis executable: %{error}",
             error = error
         )
         .into_owned()
@@ -575,7 +575,11 @@ fn portal_backend_is_stale_at(
         return Ok(false);
     }
     let installed = fs::metadata(executable).map_err(|error| {
-        path_error("inspect the installed Strata executable", executable, error)
+        path_error(
+            "inspect the installed Arquivis executable",
+            executable,
+            error,
+        )
     })?;
     let entries = fs::read_dir(proc_root)
         .map_err(|error| path_error("inspect running processes", proc_root, error))?;
@@ -633,7 +637,7 @@ fn status_at(context: &SetupContext) -> Result<PortalStatus, String> {
             .is_ok_and(|value| {
                 backend_values(&value)
                     .first()
-                    .is_some_and(|name| name == "strata")
+                    .is_some_and(|name| name == "arquivis")
             })
     } else {
         false
@@ -663,7 +667,7 @@ fn take_prompt_offer_at(context: &SetupContext) -> Result<bool, String> {
 }
 
 fn prompt_path(context: &SetupContext) -> PathBuf {
-    context.config_home.join("strata/portal-opt-in-v1")
+    context.config_home.join("arquivis/portal-opt-in-v1")
 }
 
 fn dismiss_prompt_at(context: &SetupContext) -> Result<bool, String> {
@@ -778,13 +782,13 @@ fn install_at(context: &SetupContext, executable: &Path) -> Result<PathBuf, Stri
     let executable = secure_executable(executable)?;
     let executable = executable
         .to_str()
-        .ok_or_else(|| crate::i18n::tr("Strata must be installed at a UTF-8 path"))?;
+        .ok_or_else(|| crate::i18n::tr("Arquivis must be installed at a UTF-8 path"))?;
     if executable
         .chars()
         .any(|character| character.is_whitespace() || matches!(character, '\\' | '\'' | '"'))
     {
         return Err(crate::i18n::tr(
-            "The Strata executable path contains characters unsupported by D-Bus activation",
+            "The Arquivis executable path contains characters unsupported by D-Bus activation",
         ));
     }
 
@@ -842,11 +846,12 @@ fn install_at(context: &SetupContext, executable: &Path) -> Result<PathBuf, Stri
     }
     write_public(
         &portal_directory.join(PORTAL_FILE),
-        include_bytes!("../../../data/portal/strata.portal"),
+        include_bytes!("../../../data/portal/arquivis.portal"),
     )?;
-    let service =
-        include_str!("../../../data/portal/org.freedesktop.impl.portal.desktop.strata.service.in")
-            .replace("@STRATA_EXECUTABLE@", executable);
+    let service = include_str!(
+        "../../../data/portal/org.freedesktop.impl.portal.desktop.arquivis.service.in"
+    )
+    .replace("@STRATA_EXECUTABLE@", executable);
     write_public(&service_directory.join(SERVICE_FILE), service.as_bytes())?;
     if let Some(state) = state {
         write_state(&state_directory, &state)?;
@@ -869,30 +874,31 @@ fn secure_executable_for_user(
     private_group: &dyn Fn(u32) -> bool,
 ) -> Result<PathBuf, String> {
     let path = fs::canonicalize(path)
-        .map_err(|error| path_error("resolve the Strata executable", path, error))?;
+        .map_err(|error| path_error("resolve the Arquivis executable", path, error))?;
     for (index, component) in path.ancestors().enumerate() {
-        let metadata = fs::metadata(component)
-            .map_err(|error| path_error("inspect the Strata executable path", component, error))?;
+        let metadata = fs::metadata(component).map_err(|error| {
+            path_error("inspect the Arquivis executable path", component, error)
+        })?;
         if index == 0 {
             if !metadata.is_file() || metadata.permissions().mode() & 0o111 == 0 {
                 return Err(crate::i18n::tr(
-                    "The Strata executable must be a regular executable file",
+                    "The Arquivis executable must be a regular executable file",
                 ));
             }
         } else if !metadata.is_dir() {
             return Err(crate::i18n::tr(
-                "The Strata executable path must contain only directories",
+                "The Arquivis executable path must contain only directories",
             ));
         }
         if !trusted_owner(metadata.uid(), effective_user) {
             return Err(crate::i18n::tr(
-                "The Strata executable path must be owned by the current user or root",
+                "The Arquivis executable path must be owned by the current user or root",
             ));
         }
         let mode = metadata.permissions().mode();
         if mode & 0o002 != 0 || (mode & 0o020 != 0 && !private_group(metadata.gid())) {
             return Err(crate::i18n::tr(
-                "The Strata executable path must not be writable by other users",
+                "The Arquivis executable path must not be writable by other users",
             ));
         }
     }
@@ -1081,20 +1087,20 @@ fn update_config(contents: &str, enable: bool) -> Result<String, String> {
     let mut fallback = config
         .value("preferred", "default")
         .map_or_else(|_| vec!["*".to_owned()], |value| backend_values(&value));
-    fallback.retain(|value| value != "strata");
+    fallback.retain(|value| value != "arquivis");
     if fallback.is_empty() {
         fallback.push("*".to_owned());
     }
     let mut values = chooser
         .as_deref()
         .map_or_else(|| fallback.clone(), backend_values);
-    values.retain(|value| value != "strata");
+    values.retain(|value| value != "arquivis");
 
     if enable {
         if values.is_empty() {
             values = fallback;
         }
-        values.insert(0, "strata".to_owned());
+        values.insert(0, "arquivis".to_owned());
         config.set_value(
             "preferred",
             FILE_CHOOSER_KEY,
@@ -1226,7 +1232,7 @@ fn path_error(action: &str, path: &Path, error: io::Error) -> String {
             path = path,
             error = error
         ),
-        "inspect" | "inspect the installed Strata executable" | "inspect running processes" => {
+        "inspect" | "inspect the installed Arquivis executable" | "inspect running processes" => {
             rust_i18n::t!(
                 "Could not inspect %{path}: %{error}",
                 path = path,
@@ -1245,13 +1251,13 @@ fn path_error(action: &str, path: &Path, error: io::Error) -> String {
             path = path,
             error = error
         ),
-        "resolve the Strata executable" => rust_i18n::t!(
-            "Could not resolve the Strata executable %{path}: %{error}",
+        "resolve the Arquivis executable" => rust_i18n::t!(
+            "Could not resolve the Arquivis executable %{path}: %{error}",
             path = path,
             error = error
         ),
-        "inspect the Strata executable path" => rust_i18n::t!(
-            "Could not inspect the Strata executable path %{path}: %{error}",
+        "inspect the Arquivis executable path" => rust_i18n::t!(
+            "Could not inspect the Arquivis executable path %{path}: %{error}",
             path = path,
             error = error
         ),

@@ -1,0 +1,4 @@
+# O Arquivis não tem releases assinados: o atualizador embutido baixaria o
+# Strata original por cima dele.
+[env]
+STRATA_UPDATER = "disabled"

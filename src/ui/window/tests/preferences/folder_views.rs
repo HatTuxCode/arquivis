@@ -408,7 +408,7 @@ fn unreadable_folder_settings_use_defaults_and_are_never_overwritten() {
                     .column_preferences(0)
                     .map(|preferences| preferences.sort_key),
                 Some(SortKey::Size),
-                "changes still apply until Strata closes"
+                "changes still apply until Arquivis closes"
             );
             PreferenceManager::shared().flush_folder_views();
             crate::storage::writer::settle();

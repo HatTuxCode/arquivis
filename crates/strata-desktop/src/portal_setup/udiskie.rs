@@ -22,14 +22,14 @@ use super::{
 #[cfg(test)]
 mod tests;
 
-const STATE_DIRECTORY: &str = "strata/udiskie-install";
+const STATE_DIRECTORY: &str = "arquivis/udiskie-install";
 const STATE_FILE: &str = "state.toml";
 const CONFIG_YML: &str = "config.yml";
 const CONFIG_JSON: &str = "config.json";
 const JSON_BACKUP: &str = "config.json.bak";
 const YAML_BACKUP: &str = "config.yml.bak";
 const MANAGED_HEADER: &str =
-    "# Managed by Strata. Unlock encrypted volumes. Do not edit this header.";
+    "# Managed by Arquivis. Unlock encrypted volumes. Do not edit this header.";
 const RESTART_WARNING: &str =
     "Saved the udiskie configuration. Restart udiskie or log out for it to take effect.";
 const TERMINATION_WAIT: Duration = Duration::from_secs(2);
@@ -146,7 +146,7 @@ pub fn install() -> Result<UdiskieChange, String> {
     super::require_runtime_integrations()?;
     let executable = crate::services::installed_executable().map_err(|error| {
         rust_i18n::t!(
-            "Could not locate the Strata executable: %{error}",
+            "Could not locate the Arquivis executable: %{error}",
             error = error
         )
         .into_owned()
@@ -155,7 +155,7 @@ pub fn install() -> Result<UdiskieChange, String> {
     let config = install_at(&context, &executable)?;
     let restart = restart_udiskie(RestartMode::EnsureRunning);
     let summary = rust_i18n::t!(
-        "Installed Strata as the encrypted-volume unlock handler.\nConfiguration: %{path}",
+        "Installed Arquivis as the encrypted-volume unlock handler.\nConfiguration: %{path}",
         path = config.display()
     )
     .into_owned();
@@ -167,14 +167,14 @@ pub fn uninstall() -> Result<UdiskieChange, String> {
     let context = SetupContext::from_environment()?;
     uninstall_at(&context)?;
     let restart = restart_udiskie(RestartMode::ReloadIfRunning);
-    let summary = crate::i18n::tr("Removed the Strata encrypted-volume unlock integration.");
+    let summary = crate::i18n::tr("Removed the Arquivis encrypted-volume unlock integration.");
     Ok(UdiskieChange { summary, restart })
 }
 
 pub fn status() -> Result<UdiskieStatus, String> {
     let executable = crate::services::installed_executable().map_err(|error| {
         rust_i18n::t!(
-            "Could not locate the Strata executable: %{error}",
+            "Could not locate the Arquivis executable: %{error}",
             error = error
         )
         .into_owned()
@@ -907,7 +907,7 @@ fn read_state(directory: &Path) -> Result<Option<UdiskieInstallState>, String> {
 fn utf8_path(path: &Path) -> Result<String, String> {
     path.to_str()
         .map(str::to_owned)
-        .ok_or_else(|| "Strata must be installed at a UTF-8 path".to_owned())
+        .ok_or_else(|| "Arquivis must be installed at a UTF-8 path".to_owned())
 }
 
 fn program_on_path(name: &str) -> Option<PathBuf> {

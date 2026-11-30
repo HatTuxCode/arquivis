@@ -62,10 +62,10 @@ fn extract_here_fills_the_result(fixture: &KeyboardFixture, directory: &Path) {
     let origin = browser.active_location();
     move_to_named(fixture, &browser, "bundle.tar");
     extract(fixture);
-    wait_until(|| std::fs::read_to_string(directory.join("notes.txt")).is_ok());
-    assert_eq!(contents(&directory.join("notes.txt")), "notes");
+    wait_until(|| std::fs::read_to_string(directory.join("bundle/notes.txt")).is_ok());
+    assert_eq!(contents(&directory.join("bundle/notes.txt")), "notes");
     assert_eq!(browser.active_location(), origin);
-    wait_until(|| fill_names(&browser) == ["notes.txt"]);
+    wait_until(|| fill_names(&browser) == ["bundle"]);
 }
 
 fn extract_to_a_picked_folder(fixture: &KeyboardFixture, destination: &Path) {
@@ -92,13 +92,13 @@ fn extract_to_a_picked_folder(fixture: &KeyboardFixture, destination: &Path) {
     fixture.shortcuts.prompt().set_text("dest");
     wait_until(|| fixture.shortcuts.candidates() == [destination.to_path_buf()]);
     plain(fixture, Key::Return);
-    wait_until(|| std::fs::read_to_string(destination.join("notes.txt")).is_ok());
-    assert_eq!(contents(&destination.join("notes.txt")), "notes");
+    wait_until(|| std::fs::read_to_string(destination.join("bundle/notes.txt")).is_ok());
+    assert_eq!(contents(&destination.join("bundle/notes.txt")), "notes");
     assert_eq!(browser.active_location(), origin, "extracting stays put");
     pump(500);
     assert!(
         fill_names(&browser).is_empty(),
-        "the open folder's notes.txt is not the extracted item"
+        "the open folder's bundle is not the extracted item"
     );
 }
 

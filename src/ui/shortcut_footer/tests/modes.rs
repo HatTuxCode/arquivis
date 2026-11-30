@@ -248,7 +248,7 @@ fn hints_follow_the_saved_preference(
     crate::storage::writer::settle();
     let settings =
         std::path::PathBuf::from(std::env::var_os("XDG_CONFIG_HOME").expect("isolated config"))
-            .join("strata/settings.toml");
+            .join("arquivis/settings.toml");
     let saved: toml::Value =
         toml::from_str(&std::fs::read_to_string(settings).expect("saved preferences"))
             .expect("valid preferences");

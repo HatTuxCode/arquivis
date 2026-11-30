@@ -168,11 +168,11 @@ impl DestinationError {
 }
 
 pub fn config_directory() -> PathBuf {
-    glib::user_config_dir().join("strata")
+    glib::user_config_dir().join("arquivis")
 }
 
 pub fn state_directory() -> PathBuf {
-    glib::user_state_dir().join("strata")
+    glib::user_state_dir().join("arquivis")
 }
 
 /// Tells this process's last write or read of a file apart from another

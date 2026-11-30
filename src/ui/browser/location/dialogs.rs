@@ -168,7 +168,7 @@ fn trust_question_layout(message: &str) -> ModalLayout {
     let backend_message = message_dialog_description(&sanitize_failure_message(message));
     layout.body.append(&backend_message);
     let warning = message_dialog_description(&crate::i18n::tr(
-        "If the server did not provide a fingerprint, verify it outside Strata before continuing.",
+        "If the server did not provide a fingerprint, verify it outside Arquivis before continuing.",
     ));
     layout.body.append(&warning);
     layout.actions.remove(&layout.cancel);

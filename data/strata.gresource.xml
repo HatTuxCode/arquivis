@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/io/github/lgse/Strata">
+  <gresource prefix="/io/github/hattuxcode/Arquivis">
     <file>brand/strata-logo-white.svg</file>
     <file>icons/scalable/actions/strata-arrow-down.svg</file>
     <file>icons/scalable/actions/strata-arrow-down-wide-narrow.svg</file>
@@ -112,7 +112,7 @@
     <file>icons/scalable/actions/strata-wrap-text.svg</file>
     <file>icons/scalable/actions/strata-x.svg</file>
     <file>icons/scalable/actions/strata-panel-right-close.svg</file>
-    <file>icons/scalable/apps/io.github.lgse.Strata.svg</file>
+    <file>icons/scalable/apps/io.github.hattuxcode.Arquivis.svg</file>
     <file>icons/catppuccin/strata-ctp-adonis.svg</file>
     <file>icons/catppuccin/strata-ctp-alex.svg</file>
     <file>icons/catppuccin/strata-ctp-amber.svg</file>

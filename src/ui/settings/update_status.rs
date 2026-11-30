@@ -110,7 +110,7 @@ impl View {
             },
         );
         self.title.set_text(&crate::i18n::tr(match result {
-            UpdateCheck::UpToDate => "Strata is up to date",
+            UpdateCheck::UpToDate => "Arquivis is up to date",
             UpdateCheck::Available { .. } => "An update is available",
             UpdateCheck::Failed(_) => "Couldn't check for updates",
         }));

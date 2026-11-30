@@ -39,12 +39,12 @@ fn a_missing_marker_means_a_user_owned_install() {
         InstallSource::SelfManaged
     );
     assert!(
-        !Path::new("/nonexistent/bin/strata").is_file(),
+        !Path::new("/nonexistent/bin/arquivis").is_file(),
         "the prefix used below must not exist"
     );
     assert_eq!(
         InstallSource::from_marker_path(
-            marker_path_for_executable(Path::new("/nonexistent/bin/strata"))
+            marker_path_for_executable(Path::new("/nonexistent/bin/arquivis"))
                 .filter(|path| path.is_file())
         ),
         InstallSource::SelfManaged
@@ -79,7 +79,7 @@ fn the_update_command_names_an_installed_aur_helper() {
 
     assert_eq!(
         managed.update_instruction_with(|helper| helper == "paru"),
-        "Update Strata with: paru -Syu strata-bin",
+        "Update Arquivis with: paru -Syu strata-bin",
         "the first listed helper that is present wins, not the first listed"
     );
 }
@@ -107,7 +107,7 @@ fn the_update_command_falls_back_when_no_helper_is_installed() {
 
     assert_eq!(
         managed.update_instruction_with(|_| false),
-        "Update Strata with an AUR helper, for example: yay -Syu strata-bin"
+        "Update Arquivis with an AUR helper, for example: yay -Syu strata-bin"
     );
 }
 
@@ -127,7 +127,7 @@ fn an_explicit_update_command_wins_over_helper_detection() {
 
     assert_eq!(
         managed.update_instruction_with(|_| true),
-        "Update Strata with: sudo apt install --only-upgrade strata"
+        "Update Arquivis with: sudo apt install --only-upgrade strata"
     );
 }
 
@@ -203,7 +203,7 @@ fn an_empty_marker_falls_back_to_generic_guidance() {
     );
     assert_eq!(
         managed.update_instruction(),
-        "Update Strata through your package manager."
+        "Update Arquivis through your package manager."
     );
     assert_eq!(managed.alternate_instruction(), None);
 }
@@ -225,7 +225,7 @@ fn blank_values_are_treated_as_absent() {
     assert_eq!(managed.alternate_instruction(), None);
     assert_eq!(
         managed.update_instruction_with(|_| true),
-        "Update Strata through your package manager.",
+        "Update Arquivis through your package manager.",
         "a blank helper must not render an update command"
     );
 }
@@ -233,13 +233,13 @@ fn blank_values_are_treated_as_absent() {
 #[test]
 fn the_marker_is_resolved_relative_to_the_install_prefix() {
     assert_eq!(
-        marker_path_for_executable(Path::new("/usr/bin/strata")),
-        Some(PathBuf::from("/usr/share/strata/install-source.toml"))
+        marker_path_for_executable(Path::new("/usr/bin/arquivis")),
+        Some(PathBuf::from("/usr/share/arquivis/install-source.toml"))
     );
     assert_eq!(
-        marker_path_for_executable(Path::new("/opt/strata/bin/strata")),
+        marker_path_for_executable(Path::new("/opt/strata/bin/arquivis")),
         Some(PathBuf::from(
-            "/opt/strata/share/strata/install-source.toml"
+            "/opt/strata/share/arquivis/install-source.toml"
         ))
     );
     assert_eq!(marker_path_for_executable(Path::new("strata")), None);
@@ -263,7 +263,8 @@ fn a_packaged_install_refuses_to_replace_its_own_binary() {
     assert_eq!(
         ensure_self_managed(&source),
         Err(
-            "Installed by pacman as strata-bin. Update Strata with: yay -Syu strata-bin".to_owned()
+            "Installed by pacman as strata-bin. Update Arquivis with: yay -Syu strata-bin"
+                .to_owned()
         )
     );
 }
@@ -271,8 +272,8 @@ fn a_packaged_install_refuses_to_replace_its_own_binary() {
 #[test]
 fn replaced_executable_resolves_to_its_install_path() {
     let directory = tempfile::tempdir().expect("a temporary directory");
-    let installed = directory.path().join("strata");
-    let deleted = directory.path().join("strata (deleted)");
+    let installed = directory.path().join("arquivis");
+    let deleted = directory.path().join("arquivis (deleted)");
     std::fs::write(&installed, b"").expect("the installed executable to be written");
 
     assert_eq!(replaced_executable_path(&deleted), installed);
@@ -289,16 +290,16 @@ fn replaced_executable_resolves_to_its_install_path() {
 #[test]
 fn deleted_suffix_is_kept_when_it_is_not_a_replaced_executable() {
     let directory = tempfile::tempdir().expect("a temporary directory");
-    let deleted = directory.path().join("strata (deleted)");
+    let deleted = directory.path().join("arquivis (deleted)");
 
     assert_eq!(replaced_executable_path(&deleted), deleted);
 
     std::fs::write(&deleted, b"").expect("the suffixed executable to be written");
-    std::fs::write(directory.path().join("strata"), b"").expect("a sibling to be written");
+    std::fs::write(directory.path().join("arquivis"), b"").expect("a sibling to be written");
     assert_eq!(replaced_executable_path(&deleted), deleted);
 
     std::fs::remove_file(&deleted).expect("the suffixed executable to be removed");
-    std::fs::remove_file(directory.path().join("strata")).expect("the sibling to be removed");
-    std::fs::create_dir(directory.path().join("strata")).expect("a directory to be created");
+    std::fs::remove_file(directory.path().join("arquivis")).expect("the sibling to be removed");
+    std::fs::create_dir(directory.path().join("arquivis")).expect("a directory to be created");
     assert_eq!(replaced_executable_path(&deleted), deleted);
 }

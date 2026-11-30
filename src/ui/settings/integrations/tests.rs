@@ -137,7 +137,7 @@ fn the_page_installs_updates_and_removes_catalog_entries() {
         "ui::settings::integrations::tests::the_page_installs_updates_and_removes_catalog_entries",
         || {
             let config = tempfile::tempdir().expect("config");
-            let root = config.path().join("strata/providers");
+            let root = config.path().join("arquivis/providers");
             let catalog = Rc::new(RefCell::new(vec![example(b"#!/bin/sh\ncat\n")]));
             let reloads = Rc::new(Cell::new(0));
             let checks = Arc::new(AtomicUsize::new(0));

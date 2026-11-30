@@ -25,7 +25,7 @@ pub(super) fn settings_row() -> gtk::Box {
     title.set_xalign(0.0);
     title.add_css_class("settings-option-title");
     let description = gtk::Label::new(Some(&crate::i18n::tr(
-        "When you plug in an encrypted drive, open Strata with the password prompt instead of udiskie's dialog. On Omarchy this edits `~/.config/udiskie/config.yml` and restarts udiskie.",
+        "When you plug in an encrypted drive, open Arquivis with the password prompt instead of udiskie's dialog. On Omarchy this edits `~/.config/udiskie/config.yml` and restarts udiskie.",
     )));
     description.set_xalign(0.0);
     description.set_wrap(true);
@@ -160,7 +160,7 @@ impl UdiskieIntegrationStatus {
 
     pub(crate) fn show_result(&self, result: Result<portal_setup::udiskie::UdiskieStatus, String>) {
         if let Some(button) = self.use_strata.upgrade() {
-            button.set_label(&crate::i18n::tr("Use Strata"));
+            button.set_label(&crate::i18n::tr("Use Arquivis"));
         }
         if let Some(button) = self.restore.upgrade() {
             button.set_label(&crate::i18n::tr("Restore default"));
@@ -202,7 +202,7 @@ impl UdiskieIntegrationStatus {
         };
         if let Some(button) = action.upgrade() {
             button.set_label(&crate::i18n::tr(if enable {
-                "Using Strata…"
+                "Using Arquivis…"
             } else {
                 "Restoring defaults…"
             }));

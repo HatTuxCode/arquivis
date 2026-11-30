@@ -1,3 +1,3 @@
 [portal]
-DBusName=org.freedesktop.impl.portal.desktop.strata
+DBusName=org.freedesktop.impl.portal.desktop.arquivis
 Interfaces=org.freedesktop.impl.portal.FileChooser;

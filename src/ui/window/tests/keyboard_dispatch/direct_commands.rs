@@ -369,7 +369,13 @@ impl Direct {
         });
         for name in on_disk {
             if !self.names.contains(&name) {
-                std::fs::remove_file(fixture._directory.path().join(name)).expect("copy");
+                let path = fixture._directory.path().join(name);
+                // Extraction leaves a folder; a copy leaves a file.
+                if path.is_dir() {
+                    std::fs::remove_dir_all(path).expect("extracted folder");
+                } else {
+                    std::fs::remove_file(path).expect("copy");
+                }
             }
         }
         fixture.view.refresh();

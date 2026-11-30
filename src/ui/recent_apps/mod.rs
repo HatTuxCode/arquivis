@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 pub(super) const MAX_PER_TYPE: usize = 5;
 const STATE_VERSION: u32 = 1;
-const STATE_FILE: &str = "strata/recent-apps.toml";
+const STATE_FILE: &str = "arquivis/recent-apps.toml";
 
 #[cfg(test)]
 mod tests;

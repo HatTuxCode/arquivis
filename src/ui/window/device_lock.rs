@@ -139,7 +139,7 @@ pub(super) fn request_encrypted_lock_showing(request: LockRequest, context: &Dev
             &context.parent,
             &crate::i18n::tr("Unable to lock device"),
             &crate::i18n::tr(
-                "This volume has no supported lock operation while unmounted. Mount it in Strata, then try Lock again.",
+                "This volume has no supported lock operation while unmounted. Mount it in Arquivis, then try Lock again.",
             ),
         );
         return;

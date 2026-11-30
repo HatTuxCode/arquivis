@@ -47,20 +47,26 @@ fn session_helpers_and_their_children_are_stopped_at_the_deadline() {
 #[test]
 fn chooser_preference_uses_existing_backends_and_round_trips() {
     let original = "[preferred]\ndefault=hyprland;gtk;\norg.example.Other=gtk;\n";
-    let enabled = enable_config(original).expect("enable Strata");
+    let enabled = enable_config(original).expect("enable Arquivis");
 
-    assert!(enabled.contains(&format!("{FILE_CHOOSER}=strata;hyprland;gtk;")));
+    assert!(enabled.contains(&format!("{FILE_CHOOSER}=arquivis;hyprland;gtk;")));
     assert_eq!(enable_config(&enabled).expect("enable again"), enabled);
-    assert_eq!(disable_config(&enabled).expect("disable Strata"), original);
+    assert_eq!(
+        disable_config(&enabled).expect("disable Arquivis"),
+        original
+    );
 }
 
 #[test]
 fn chooser_preference_preserves_explicit_fallbacks() {
     let original = format!("[preferred]\ndefault=gnome;gtk;\n{FILE_CHOOSER}=kde;gtk;\n");
-    let enabled = enable_config(&original).expect("enable Strata");
+    let enabled = enable_config(&original).expect("enable Arquivis");
 
-    assert!(enabled.contains(&format!("{FILE_CHOOSER}=strata;kde;gtk;")));
-    assert_eq!(disable_config(&enabled).expect("disable Strata"), original);
+    assert!(enabled.contains(&format!("{FILE_CHOOSER}=arquivis;kde;gtk;")));
+    assert_eq!(
+        disable_config(&enabled).expect("disable Arquivis"),
+        original
+    );
 }
 
 #[test]
@@ -179,23 +185,23 @@ fn install_and_uninstall_restore_an_existing_user_configuration() {
     assert!(
         fs::read_to_string(&config)
             .expect("installed config")
-            .contains("strata;gtk;")
+            .contains("arquivis;gtk;")
     );
     assert!(
         context
             .data_home
-            .join("xdg-desktop-portal/portals/strata.portal")
+            .join("xdg-desktop-portal/portals/arquivis.portal")
             .is_file()
     );
     assert!(
         fs::read_to_string(
             context
                 .data_home
-                .join("dbus-1/services/org.freedesktop.impl.portal.desktop.strata.service")
+                .join("dbus-1/services/org.freedesktop.impl.portal.desktop.arquivis.service")
         )
         .expect("D-Bus service")
         .contains(&format!(
-            "Exec={}/bin/strata --portal",
+            "Exec={}/bin/arquivis --portal",
             fixture.path().display()
         ))
     );
@@ -220,14 +226,14 @@ fn uninstall_keeps_later_configuration_edits() {
     fs::write(
         &config,
         format!(
-            "[preferred]\ndefault=gtk;\n{FILE_CHOOSER}=strata;gtk;\norg.example.Other=custom;\n"
+            "[preferred]\ndefault=gtk;\n{FILE_CHOOSER}=arquivis;gtk;\norg.example.Other=custom;\n"
         ),
     )
     .expect("edit portal config");
 
     assert!(uninstall_at(&context).expect("uninstall portal"));
     let remaining = fs::read_to_string(config).expect("preserved config");
-    assert!(!remaining.contains("strata"));
+    assert!(!remaining.contains("arquivis"));
     assert!(remaining.contains("org.example.Other=custom;"));
 }
 
@@ -246,7 +252,7 @@ fn generated_override_is_removed_on_uninstall() {
     assert!(
         fs::read_to_string(&generated)
             .expect("generated config")
-            .contains("strata;")
+            .contains("arquivis;")
     );
     assert!(!uninstall_at(&context).expect("uninstall portal"));
     assert!(!generated.exists());
@@ -411,7 +417,7 @@ fn status_uses_the_active_configuration_and_requires_activation_files() {
     let status = super::status_at(&context).expect("external preference");
     assert!(!status.configured);
     assert!(status.has_installation);
-    fs::write(&config, "[preferred]\ndefault=strata;gtk;\n").expect("prefer Strata");
+    fs::write(&config, "[preferred]\ndefault=arquivis;gtk;\n").expect("prefer Arquivis");
     assert!(
         super::status_at(&context)
             .expect("default preference")
@@ -466,7 +472,7 @@ fn context(root: &std::path::Path) -> SetupContext {
 }
 
 fn executable(root: &std::path::Path) -> PathBuf {
-    let path = root.join("bin/strata");
+    let path = root.join("bin/arquivis");
     fs::create_dir_all(path.parent().expect("executable parent")).expect("executable directory");
     fs::write(&path, b"binary").expect("executable file");
     fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).expect("executable permissions");

@@ -218,7 +218,7 @@ fn archive_secret(operation: &ParseOperation) -> Result<Option<rustix::fd::Owned
 fn spawn_sandboxed(request: &ParseRequest<'_>, output: &PrivateOutput) -> Result<Renderer, String> {
     let secret = archive_secret(&request.operation)?;
     let current_executable = std::env::current_exe()
-        .map_err(|error| format!("Unable to locate the Strata executable: {error}"))?;
+        .map_err(|error| format!("Unable to locate the Arquivis executable: {error}"))?;
     let running_executable = PathBuf::from(format!("/proc/{}/exe", std::process::id()));
     let executable =
         resolve_renderer_executable(&current_executable, &running_executable, output.path())?;
@@ -471,7 +471,7 @@ fn resolve_renderer_executable(
 
     let snapshot = private_output.join("strata-preview-helper");
     fs::copy(running, &snapshot)
-        .map_err(|error| format!("Unable to preserve the running Strata executable: {error}"))?;
+        .map_err(|error| format!("Unable to preserve the running Arquivis executable: {error}"))?;
     Ok(snapshot)
 }
 

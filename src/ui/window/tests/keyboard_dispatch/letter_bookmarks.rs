@@ -269,7 +269,7 @@ fn letter_bookmark_save_reports_its_result_after_later_keys() {
         || {
             let fixture = KeyboardFixture::new();
             PreferenceManager::shared().set_tenxer_mode(true);
-            let state = glib::user_data_dir().join("strata/letter-bookmarks.json");
+            let state = glib::user_data_dir().join("arquivis/letter-bookmarks.json");
             for (fails, expected) in [
                 (false, "Saved bookmark a"),
                 (true, "Could not access bookmarks:"),

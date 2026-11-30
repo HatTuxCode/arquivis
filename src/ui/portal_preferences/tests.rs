@@ -162,14 +162,14 @@ fn package_builds_show_package_notes_and_refuse_runtime_setup() {
             assert_eq!(portal_setup::refresh_stale_portal(), Ok(()));
             assert_eq!(portal_setup::refresh_after_in_place_update(), Ok(()));
             for path in [
-                glib::user_config_dir().join("strata/portal-opt-in-v1"),
+                glib::user_config_dir().join("arquivis/portal-opt-in-v1"),
                 glib::user_config_dir().join("xdg-desktop-portal"),
                 glib::user_config_dir().join("udiskie"),
                 glib::user_data_dir().join("dbus-1"),
                 glib::user_data_dir().join("xdg-desktop-portal"),
-                glib::user_data_dir().join("strata/portal-install"),
-                glib::user_data_dir().join("strata/file-manager-install"),
-                glib::user_data_dir().join("strata/udiskie-install"),
+                glib::user_data_dir().join("arquivis/portal-install"),
+                glib::user_data_dir().join("arquivis/file-manager-install"),
+                glib::user_data_dir().join("arquivis/udiskie-install"),
             ] {
                 assert!(!path.exists(), "refused setup must not write {path:?}");
             }

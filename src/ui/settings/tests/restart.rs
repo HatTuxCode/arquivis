@@ -56,7 +56,7 @@ fn restart_waiter_recovers_early_failure_but_preserves_success_and_late_failure(
             .prefix("strata restart ")
             .tempdir()
             .expect("restart fixture");
-        let binary = directory.path().join("strata");
+        let binary = directory.path().join("arquivis");
         let rollback = crate::services::rollback_path(directory.path());
         let marker = directory.path().join("result");
         for (path, value, code) in [(&binary, "updated", exit_code), (&rollback, "restored", 0)] {

@@ -20,13 +20,13 @@ pub(super) fn automatic_updates_option(
     let (row, toggle) = settings_option(
         "Check for updates automatically",
         match method {
-            UpdateMethod::InPlace => "Look for a new release on GitHub when Strata starts.",
-            UpdateMethod::Aur => "Check the AUR for a newer packaged release when Strata starts.",
+            UpdateMethod::InPlace => "Look for a new release on GitHub when Arquivis starts.",
+            UpdateMethod::Aur => "Check the AUR for a newer packaged release when Arquivis starts.",
             UpdateMethod::Omarchy => {
-                "Check the Omarchy package repository for a newer release when Strata starts."
+                "Check the Omarchy package repository for a newer release when Arquivis starts."
             }
             UpdateMethod::Pacman => {
-                "Check the configured package repositories for a newer release when Strata starts."
+                "Check the configured package repositories for a newer release when Arquivis starts."
             }
         },
         manager.checks_for_updates(),

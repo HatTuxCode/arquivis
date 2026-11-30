@@ -82,7 +82,7 @@ impl KeymapOverrides {
                     ),
                     Rejected::Accelerator(id, accelerator) => tracing::warn!(
                         %file, ?map, id, %accelerator,
-                        "keymap entry has an accelerator Strata cannot read; keeping it unused"
+                        "keymap entry has an accelerator Arquivis cannot read; keeping it unused"
                     ),
                 }
             }

@@ -137,7 +137,7 @@ fn extract_to_focused_enter_extracts_destination() {
             activate_focused_accept(&chooser_window);
             wait_until(
                 || {
-                    std::fs::read_to_string(destination.join("notes.txt"))
+                    std::fs::read_to_string(destination.join("bundle/notes.txt"))
                         .is_ok_and(|contents| contents == "notes" && !modal_layer_shown(&overlay))
                 },
                 "focused Enter extracts the archived contents and closes its dialog",
@@ -359,7 +359,11 @@ impl ChosenFolderCheck {
         );
         release.release();
         wait_until(
-            || self.destination.join("photo.txt").exists(),
+            || {
+                self.destination.join("photo.txt").exists()
+                    || (matches!(self.chosen_for, ChosenFor::Extract)
+                        && self.destination.join("bundle/photo.txt").exists())
+            },
             &format!("{case}: the item to land in the chosen folder"),
         );
     }
@@ -381,6 +385,7 @@ impl ChosenFolderCheck {
         );
         assert_eq!(self.last_started(), started);
         assert!(!self.destination.join("photo.txt").exists());
+        assert!(!self.destination.join("bundle").exists());
     }
 
     fn extraction_failed_to_open(&self) -> bool {
@@ -406,7 +411,11 @@ impl ChosenFolderCheck {
             );
         } else {
             wait_until(
-                || self.destination.join("photo.txt").exists(),
+                || {
+                    self.destination.join("photo.txt").exists()
+                        || (matches!(self.chosen_for, ChosenFor::Extract)
+                            && self.destination.join("bundle/photo.txt").exists())
+                },
                 &format!("{case}: the item to land in the write-only folder"),
             );
         }

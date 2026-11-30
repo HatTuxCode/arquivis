@@ -265,7 +265,7 @@ pub(super) fn read_loaded_preferences() -> (Preferences, Option<io::Error>, BTre
         Ok((preferences, salvaged)) => (preferences, None, salvaged),
         Err(error) => {
             tracing::warn!(%error, path = %settings_path().display(),
-                "unable to load settings; using temporary defaults without saving; fix the file and restart Strata");
+                "unable to load settings; using temporary defaults without saving; fix the file and restart Arquivis");
             (Preferences::default(), Some(error), BTreeSet::new())
         }
     }

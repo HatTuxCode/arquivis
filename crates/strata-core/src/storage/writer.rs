@@ -341,7 +341,7 @@ pub fn flush(wait: Duration) -> bool {
 pub fn flush_at_exit() {
     let _exit = ui_thread::allow(ui_thread::Exception::ExitFlush);
     if !flush(EXIT_FLUSH_WAIT) {
-        tracing::warn!("quitting before Strata's own files finished saving");
+        tracing::warn!("quitting before Arquivis's own files finished saving");
     }
 }
 

@@ -272,7 +272,7 @@ pub fn prepare() -> Result<(), Box<dyn std::error::Error>> {
     gio::resources_register_include!("strata.gresource")?;
 
     let font_directory = glib::user_cache_dir()
-        .join("strata")
+        .join("arquivis")
         .join("fonts")
         .join(FONT_VERSION);
     fs::create_dir_all(&font_directory)?;
@@ -286,7 +286,8 @@ pub fn prepare() -> Result<(), Box<dyn std::error::Error>> {
 
 pub fn register_icon_theme() {
     if let Some(display) = gdk::Display::default() {
-        gtk::IconTheme::for_display(&display).add_resource_path("/io/github/lgse/Strata/icons");
+        gtk::IconTheme::for_display(&display)
+            .add_resource_path("/io/github/hattuxcode/Arquivis/icons");
     }
     // Desktop shells resolve the window icon by matching the application ID to a
     // desktop entry, but GTK also needs the name to expose the bundled icon on its
@@ -572,7 +573,7 @@ fn primary_icon_texture_at(
     if name == icons::STRATA_LOGO {
         return texture_from_svg(name, color, texture_px, || {
             let data = gio::resources_lookup_data(
-                "/io/github/lgse/Strata/brand/strata-logo-white.svg",
+                "/io/github/hattuxcode/Arquivis/brand/strata-logo-white.svg",
                 gio::ResourceLookupFlags::NONE,
             )
             .ok()?;
@@ -588,7 +589,7 @@ fn primary_icon_texture_at(
         color,
         texture_px,
         || {
-            let path = format!("/io/github/lgse/Strata/icons/scalable/actions/{name}.svg");
+            let path = format!("/io/github/hattuxcode/Arquivis/icons/scalable/actions/{name}.svg");
             let data = gio::resources_lookup_data(&path, gio::ResourceLookupFlags::NONE).ok()?;
             let source = std::str::from_utf8(data.as_ref()).ok()?;
             let mut source = recolor_icon_source(source, color);
@@ -624,7 +625,7 @@ fn catppuccin_icon_texture_at(
         &palette,
         texture_px,
         || {
-            let path = format!("/io/github/lgse/Strata/icons/catppuccin/{name}.svg");
+            let path = format!("/io/github/hattuxcode/Arquivis/icons/catppuccin/{name}.svg");
             let data = gio::resources_lookup_data(&path, gio::ResourceLookupFlags::NONE).ok()?;
             let mut source = std::str::from_utf8(data.as_ref()).ok()?.to_owned();
             for (variable, hex) in flavor.palette() {
@@ -722,7 +723,7 @@ pub(crate) fn sized_folder_decoration_paintable(
         .max(logical_px.saturating_mul(scale_factor))
         .clamp(24, 768);
     let folder_data = gio::resources_lookup_data(
-        "/io/github/lgse/Strata/icons/scalable/actions/strata-folder.svg",
+        "/io/github/hattuxcode/Arquivis/icons/scalable/actions/strata-folder.svg",
         gio::ResourceLookupFlags::NONE,
     )
     .ok()?;
@@ -744,7 +745,7 @@ pub(crate) fn sized_folder_decoration_paintable(
     }
 
     let foreground = contrasting_foreground(color);
-    let path = format!("/io/github/lgse/Strata/icons/scalable/actions/{decoration}.svg");
+    let path = format!("/io/github/hattuxcode/Arquivis/icons/scalable/actions/{decoration}.svg");
     let data = gio::resources_lookup_data(&path, gio::ResourceLookupFlags::NONE).ok()?;
     let badge = std::str::from_utf8(data.as_ref()).ok()?;
     let body = svg_body(badge)?;

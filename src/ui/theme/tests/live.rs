@@ -248,7 +248,7 @@ fn desktop_gtk_theme_and_gtk_css_do_not_restyle_widgets() {
             let actual = label.color();
             assert!(
                 has_color(&label, &expected),
-                "label color {actual} should be Strata's text color {expected}"
+                "label color {actual} should be Arquivis's text color {expected}"
             );
             window.close();
         },

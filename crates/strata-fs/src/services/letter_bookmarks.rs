@@ -22,7 +22,7 @@ struct Bookmarks {
 }
 
 fn state_path() -> PathBuf {
-    glib::user_data_dir().join("strata/letter-bookmarks.json")
+    glib::user_data_dir().join("arquivis/letter-bookmarks.json")
 }
 
 fn contents(path: &Path) -> io::Result<Option<Vec<u8>>> {

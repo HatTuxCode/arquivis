@@ -258,7 +258,7 @@ fn items_left_out_or_left_behind_make_the_report_a_warning_or_follow_a_stop() {
                 program = "Text Editor"
             ),
             rust_i18n::t!(
-                "“%{name}” was left in “%{folder}”, as a file in it is still in use by Strata",
+                "“%{name}” was left in “%{folder}”, as a file in it is still in use by Arquivis",
                 name = "data",
                 folder = "run"
             ),

@@ -546,7 +546,7 @@ impl MountTable {
         self.innermost(path)?.source.as_deref()
     }
 
-    pub(crate) fn mount_point_for(&self, path: &Path) -> Option<&Path> {
+    pub fn mount_point_for(&self, path: &Path) -> Option<&Path> {
         self.innermost(path).map(|entry| entry.site.point.as_path())
     }
 

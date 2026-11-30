@@ -28,7 +28,7 @@ impl OpenWindow {
         let preferences = PreferenceManager::shared();
         let window = gtk::ApplicationWindow::builder()
             .application(&test_application())
-            .title("Strata")
+            .title("Arquivis")
             .default_width(width)
             .default_height(760)
             .build();
@@ -58,7 +58,7 @@ fn write_settings(contents: &str) {
 }
 
 fn settings_file() -> std::path::PathBuf {
-    gtk::glib::user_config_dir().join("strata/settings.toml")
+    gtk::glib::user_config_dir().join("arquivis/settings.toml")
 }
 
 fn write_folder_views(contents: &str) {

@@ -96,7 +96,8 @@ fn sevenzip_hostile_member_paths_cannot_write_beside_the_destination() {
         password: None,
         progress: &AtomicUsize::new(0),
         cancelled: &AtomicBool::new(false),
-    }).expect("the decoder must actually extract the sanitized member");
+    })
+    .expect("the decoder must actually extract the sanitized member");
     assert_eq!(fs::read(output.join("outside")).unwrap(), b"hostile");
     assert_eq!(fs::read(&outside).unwrap(), b"original");
     assert!(!root.path().join("injected.zip").exists());

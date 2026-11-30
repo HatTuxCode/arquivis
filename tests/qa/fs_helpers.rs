@@ -287,7 +287,7 @@ pub(crate) fn raw_photo() -> Vec<u8> {
         bits.clone(),
         short(259, 1),
         short(262, 34892),
-        text(271, "Strata"),
+        text(271, "Arquivis"),
         text(272, "Test Camera"),
         long(273, 0),
         short(274, 1),
@@ -297,7 +297,7 @@ pub(crate) fn raw_photo() -> Vec<u8> {
         long(34665, exif),
         long(34853, gps),
         version.clone(),
-        text(50708, "Strata Test Camera"),
+        text(50708, "Arquivis Test Camera"),
     ];
     let root = directory(&mut data, tags.clone());
     pixels(&mut data, root, &tags, width, height);
@@ -309,7 +309,7 @@ pub(crate) fn raw_photo() -> Vec<u8> {
         bits,
         short(259, 1),
         short(262, 2),
-        text(271, "Strata"),
+        text(271, "Arquivis"),
         text(272, "Test Camera"),
         long(273, 0),
         short(274, 1),
@@ -320,7 +320,7 @@ pub(crate) fn raw_photo() -> Vec<u8> {
         long(34665, exif),
         long(34853, gps),
         version,
-        text(50708, "Strata Test Camera"),
+        text(50708, "Arquivis Test Camera"),
     ];
     let preview = directory(&mut data, preview_tags.clone());
     put(&mut data, 4, &preview.to_le_bytes());

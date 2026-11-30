@@ -15,7 +15,7 @@ pub(super) fn cross_volume_drop_description(volume: VolumeRelation) -> &'static 
     match volume {
         VolumeRelation::Different => "The destination is on a different device.",
         VolumeRelation::Same | VolumeRelation::Unknown => {
-            "Strata could not determine whether the destination is on the same device."
+            "Arquivis could not determine whether the destination is on the same device."
         }
     }
 }

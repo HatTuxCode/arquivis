@@ -170,7 +170,7 @@ fn parse_rejects_invalid_manifests() {
         assert!(
             parse("example", reserved)
                 .expect_err(name)
-                .contains("written by Strata"),
+                .contains("written by Arquivis"),
             "{name} is reserved"
         );
     }
@@ -186,7 +186,7 @@ fn parse_rejects_invalid_manifests() {
 #[test]
 fn install_registers_a_resolved_command_and_tracks_updates_and_edits() {
     let config = tempfile::tempdir().expect("config");
-    let root = config.path().join("strata/providers");
+    let root = config.path().join("arquivis/providers");
     let entry = example();
     assert_eq!(status(&entry, &root), Status::NotInstalled);
 
@@ -305,7 +305,7 @@ fn install_registers_a_resolved_command_and_tracks_updates_and_edits() {
 #[test]
 fn install_refuses_links_and_shared_directories() {
     let config = tempfile::tempdir().expect("config");
-    let root = config.path().join("strata/providers");
+    let root = config.path().join("arquivis/providers");
     fs::create_dir_all(&root).expect("root");
     fs::set_permissions(&root, fs::Permissions::from_mode(0o777)).expect("perms");
     assert!(

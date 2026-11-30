@@ -71,6 +71,59 @@ dependencies = [
 ]
 
 [[package]]
+name = "arquivis"
+version = "1.2.2"
+dependencies = [
+ "ashpd",
+ "async-io",
+ "cairo-rs",
+ "flate2",
+ "futures-channel",
+ "futures-lite",
+ "gdk-pixbuf",
+ "gdk4-wayland",
+ "gdk4-x11",
+ "gio",
+ "gio-unix",
+ "glib",
+ "glib-build-tools",
+ "gstreamer",
+ "gstreamer-app",
+ "gtk4",
+ "hex",
+ "image",
+ "libc",
+ "pango",
+ "pangocairo",
+ "regex",
+ "resvg",
+ "rust-i18n",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sourceview5",
+ "strata-core",
+ "strata-desktop",
+ "strata-fs",
+ "strata-preview",
+ "strata-qa",
+ "strata-test-support",
+ "tar",
+ "tempfile",
+ "toml 1.2.2+spec-1.1.0",
+ "tracing",
+ "wayland-client",
+ "wayland-protocols-misc",
+ "wayland-protocols-wlr",
+ "x11rb",
+ "xkbcommon",
+ "yeslogic-fontconfig-sys",
+ "zbus",
+ "zip 9.7.3",
+]
+
+[[package]]
 name = "arraydeque"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2996,59 +3049,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
-name = "strata"
-version = "1.2.2"
-dependencies = [
- "ashpd",
- "async-io",
- "cairo-rs",
- "flate2",
- "futures-channel",
- "futures-lite",
- "gdk-pixbuf",
- "gdk4-wayland",
- "gdk4-x11",
- "gio",
- "gio-unix",
- "glib",
- "glib-build-tools",
- "gstreamer",
- "gstreamer-app",
- "gtk4",
- "hex",
- "image",
- "libc",
- "pango",
- "pangocairo",
- "regex",
- "resvg",
- "rust-i18n",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "sourceview5",
- "strata-core",
- "strata-desktop",
- "strata-fs",
- "strata-preview",
- "strata-qa",
- "strata-test-support",
- "tar",
- "tempfile",
- "toml 1.2.2+spec-1.1.0",
- "tracing",
- "wayland-client",
- "wayland-protocols-misc",
- "wayland-protocols-wlr",
- "x11rb",
- "xkbcommon",
- "yeslogic-fontconfig-sys",
- "zbus",
- "zip 9.7.3",
-]
-
-[[package]]
 name = "strata-core"
 version = "0.0.0"
 dependencies = [
@@ -3111,6 +3111,7 @@ dependencies = [
  "gio-unix",
  "glib",
  "glib-build-tools",
+ "hex",
  "ignore",
  "image",
  "libc",
@@ -3122,6 +3123,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sevenz-rust2",
+ "sha2",
  "strata-core",
  "strata-preview",
  "strata-test-support",

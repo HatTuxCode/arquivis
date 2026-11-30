@@ -139,7 +139,7 @@ fn a_merge_from_a_location_without_paths_does_not_claim_provenance_for_undo()
 -> Result<(), Box<dyn Error>> {
     let _serial = serial()?;
     gio::resources_register_include!("strata.gresource")?;
-    let source = gio::File::for_uri("resource:///io/github/lgse/Strata/brand");
+    let source = gio::File::for_uri("resource:///io/github/hattuxcode/Arquivis/brand");
     assert!(!source.is_native());
     let root = tempfile::tempdir()?;
     let target = root.path().join("brand");
@@ -167,7 +167,7 @@ fn a_merge_from_a_location_without_paths_keeps_unproven_copies_during_no_trash_u
 -> Result<(), Box<dyn Error>> {
     let _serial = serial()?;
     gio::resources_register_include!("strata.gresource")?;
-    let source = gio::File::for_uri("resource:///io/github/lgse/Strata/icons/scalable");
+    let source = gio::File::for_uri("resource:///io/github/hattuxcode/Arquivis/icons/scalable");
     let root = tempfile::tempdir()?;
     let target = root.path().join("scalable");
     write_files(&target, &[("stays.txt", "keep me")])?;

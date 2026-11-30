@@ -51,4 +51,4 @@ class FileDragSource(Gtk.Application):
         window.present()
 
 
-FileDragSource(application_id="io.github.lgse.Strata.TestDragSource").run([])
+FileDragSource(application_id="io.github.hattuxcode.Arquivis.TestDragSource").run([])

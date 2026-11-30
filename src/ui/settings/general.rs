@@ -109,7 +109,7 @@ pub(super) fn general_page(
         &manager,
         PreferenceSwitch {
             title: "Restore open tabs",
-            description: "Reopen your tabs from the last session when launching Strata without a target.",
+            description: "Reopen your tabs from the last session when launching Arquivis without a target.",
             read: PreferenceManager::restore_tabs,
             write: PreferenceManager::set_restore_tabs,
         },
@@ -159,7 +159,7 @@ fn append_language_option(group: &gtk::Box, manager: &Rc<PreferenceManager>) {
     controls.append(&restart);
     group.append(&super::control_row(
         "Language",
-        "Auto-detect follows your system language. Restart Strata to apply changes.",
+        "Auto-detect follows your system language. Restart Arquivis to apply changes.",
         &controls,
     ));
 }
@@ -618,7 +618,7 @@ fn append_default_directory_option(content: &gtk::Box, manager: &Rc<PreferenceMa
 
     let row = super::control_row(
         "Default directory",
-        "Open this folder when launching Strata without a target.",
+        "Open this folder when launching Arquivis without a target.",
         &controls,
     );
     content.append(&row);

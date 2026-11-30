@@ -877,9 +877,12 @@ pub(super) fn mounts_without_listed_volumes(
         .filter(|mount| MountListing::of(mount, volumes).has_own_row())
         .filter(|mount| {
             let root = mount.root();
-            !root.is_native() || root.path().is_none_or(|path| {
-                table.as_ref().is_none_or(|table| !missing_disk_mount(table, &path))
-            })
+            !root.is_native()
+                || root.path().is_none_or(|path| {
+                    table
+                        .as_ref()
+                        .is_none_or(|table| !missing_disk_mount(table, &path))
+                })
         })
         .collect()
 }

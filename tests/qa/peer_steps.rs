@@ -490,7 +490,7 @@ fn portal_response(
                         .is_some_and(|name| name.to_string_lossy().starts_with(DOWNLOAD_PREFIX))
             })
             .ok_or_else(|| {
-                PeerError::Harness(format!("{} is no Strata download", first.display()))
+                PeerError::Harness(format!("{} is no Arquivis download", first.display()))
             })?;
         fs::remove_dir_all(parent)
             .map_err(|error| PeerError::Harness(format!("{}: {error}", parent.display())))?;

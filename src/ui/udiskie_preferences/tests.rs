@@ -40,7 +40,7 @@ fn summary_on(row: &gtk::Box) -> std::rc::Rc<UdiskieIntegrationStatus> {
 fn udiskie_paths() -> (PathBuf, PathBuf) {
     (
         glib::user_config_dir().join("udiskie/config.yml"),
-        glib::user_data_dir().join("strata/udiskie-install/state.toml"),
+        glib::user_data_dir().join("arquivis/udiskie-install/state.toml"),
     )
 }
 
@@ -79,7 +79,7 @@ fn actions_follow_status_and_hide_unknown_indicator() {
             crate::ui::prepare_portal_ui();
             let row = gtk::Box::new(gtk::Orientation::Vertical, 2);
             let summary = summary_on(&row);
-            let use_strata = summary.use_strata.upgrade().expect("Use Strata action");
+            let use_strata = summary.use_strata.upgrade().expect("Use Arquivis action");
             let restore = summary.restore.upgrade().expect("Restore default action");
             let indicator = summary.indicator.row.upgrade().expect("status row");
             summary.show_result(Ok(UdiskieStatus {
@@ -214,7 +214,7 @@ fn shared_busy_flag_blocks_portal_and_udiskie() {
             udiskie
                 .use_strata
                 .upgrade()
-                .expect("Use Strata")
+                .expect("Use Arquivis")
                 .emit_clicked();
             assert!(
                 portal
@@ -235,11 +235,11 @@ fn shared_busy_flag_blocks_portal_and_udiskie() {
             let (config, state) = udiskie_paths();
             assert!(
                 !config.exists(),
-                "refused Use Strata should not write udiskie config.yml"
+                "refused Use Arquivis should not write udiskie config.yml"
             );
             assert!(
                 !state.exists(),
-                "refused Use Strata should not write udiskie state.toml"
+                "refused Use Arquivis should not write udiskie state.toml"
             );
             SETUP_RUNNING.set(false);
         },
@@ -286,7 +286,7 @@ fn settings_row_polls_only_while_its_settings_layer_is_shown() {
             let window = gtk::Window::builder().child(&overlay).build();
             window.present();
             wait_until(
-                || has_action_label(&row, "Use Strata"),
+                || has_action_label(&row, "Use Arquivis"),
                 "construction reload to finish",
             );
 
@@ -327,7 +327,7 @@ fn settings_row_polls_availability_while_hidden() {
                 "row should start hidden before status returns"
             );
             wait_until(
-                || has_action_label(&row, "Use Strata"),
+                || has_action_label(&row, "Use Arquivis"),
                 "construction reload to finish",
             );
             assert!(

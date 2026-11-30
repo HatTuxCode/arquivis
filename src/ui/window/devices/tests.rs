@@ -672,7 +672,16 @@ fn disconnected_disk_mount_is_not_listed() {
     let table = crate::adapters::MountTable::parse(
         "1 0 0:1 / / rw - ext4 /dev/root rw\n2 1 0:2 / /media/missing rw - btrfs <missing\\040disk> rw\n3 1 8:1 / /media/live rw - ext4 /dev/sda1 rw\n",
     );
-    assert!(missing_disk_mount(&table, std::path::Path::new("/media/missing")));
-    assert!(!missing_disk_mount(&table, std::path::Path::new("/media/live")));
-    assert!(!missing_disk_mount(&table, std::path::Path::new("/media/missing/folder")));
+    assert!(missing_disk_mount(
+        &table,
+        std::path::Path::new("/media/missing")
+    ));
+    assert!(!missing_disk_mount(
+        &table,
+        std::path::Path::new("/media/live")
+    ));
+    assert!(!missing_disk_mount(
+        &table,
+        std::path::Path::new("/media/missing/folder")
+    ));
 }

@@ -320,7 +320,7 @@ fn wire_entry_submission(entry: &gtk::Entry, confirm: &gtk::Button) {
 fn label_validation_error(label: &str) -> Option<String> {
     if label.chars().count() > 255 {
         Some(crate::i18n::tr(
-            "Strata labels hold at most 255 characters.",
+            "Arquivis labels hold at most 255 characters.",
         ))
     } else if label.chars().any(char::is_control) {
         Some(crate::i18n::tr("Labels cannot contain control characters."))
@@ -546,14 +546,14 @@ fn drive_properties_grid(
     };
     rows.add("System name", name);
     if let Some(id) = label_id {
-        let label = rows.add("Strata label", &crate::i18n::tr("Not set"));
+        let label = rows.add("Arquivis label", &crate::i18n::tr("Not set"));
         super::super::preferences::PreferenceManager::shared().bind_preference(
             &label,
             move |manager| manager.device_label(&id),
             |widget, value| {
                 widget
                     .downcast_ref::<gtk::Label>()
-                    .expect("Strata label value")
+                    .expect("Arquivis label value")
                     .set_text(
                         &value
                             .as_deref()
@@ -754,13 +754,13 @@ fn show_label_dialog_for_identity(
     entry.set_max_width_chars(32);
     entry.set_text(&current_label);
     entry.select_region(0, -1);
-    crate::ui::accessibility::set_label(&entry, &crate::i18n::tr("Label shown in Strata"));
+    crate::ui::accessibility::set_label(&entry, &crate::i18n::tr("Label shown in Arquivis"));
     shell
         .layout
         .body
-        .append(&field_block("Label shown in Strata", &field.widget));
+        .append(&field_block("Label shown in Arquivis", &field.widget));
     let hint = gtk::Label::new(Some(&crate::i18n::tr(
-        "Strata-only display label; filesystem unchanged. Leave blank to reset.",
+        "Arquivis-only display label; filesystem unchanged. Leave blank to reset.",
     )));
     hint.add_css_class("dim-label");
     hint.set_max_width_chars(40);
@@ -786,7 +786,7 @@ fn show_label_dialog_for_identity(
                     refresh_label_validity(
                         widget
                             .downcast_ref::<gtk::Entry>()
-                            .expect("Strata label entry"),
+                            .expect("Arquivis label entry"),
                         label.as_deref().unwrap_or(""),
                         &confirm,
                         &error,

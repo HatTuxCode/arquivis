@@ -10,7 +10,7 @@ fn installed(major: u8) -> String {
     let from = installer.find(&start).expect("valid test fixture");
     let to = installer[from..].find(&end).expect("valid test fixture") + from + end.len();
     let block = installer[from..to]
-        .replace("$BIN_PATH", "/home/test/.local/bin/strata")
+        .replace("$BIN_PATH", "/home/test/.local/bin/arquivis")
         .replace("\\$", "$");
     format!("unrelated-before\n{block}\nunrelated-after\n")
 }
@@ -30,7 +30,7 @@ fn restore_replaces_both_installer_shortcuts_and_keeps_unrelated_configuration()
         ));
         assert!(result.starts_with("unrelated-before\n"));
         assert!(result.ends_with("\nunrelated-after\n"));
-        assert!(!result.contains("/home/test/.local/bin/strata"));
+        assert!(!result.contains("/home/test/.local/bin/arquivis"));
         assert_eq!(result.matches("nautilus --new-window").count(), 2);
         assert!(result.contains("$(omarchy-cmd-terminal-cwd)"));
         assert_eq!(
@@ -53,7 +53,7 @@ fn restore_replaces_both_installer_shortcuts_and_keeps_unrelated_configuration()
 #[test]
 fn complete_setup_installs_repairs_and_reinstalls_shortcuts() {
     for major in [3, 4] {
-        let executable = Path::new("/home/test/strata/target/debug/strata");
+        let executable = Path::new("/home/test/arquivis/target/debug/arquivis");
         for original in [
             String::new(),
             "unrelated-setting\n".into(),

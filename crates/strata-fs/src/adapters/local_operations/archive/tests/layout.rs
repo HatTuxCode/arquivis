@@ -9,7 +9,7 @@ fn sevenzip_both_extraction_destinations_publish_a_folder_for_all_rar_volumes()
 -> Result<(), Box<dyn Error>> {
     let _serial = serial()?;
     let root = tempfile::tempdir()?;
-    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/rar/multipart");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/rar/multipart");
     for number in 1..=3 {
         fs::copy(
             source.join(format!("sample.part{number}.rar")),

@@ -33,7 +33,7 @@ fn renderer_uses_a_private_snapshot_after_the_original_executable_is_replaced() 
 #[test]
 fn renderer_uses_the_original_executable_while_it_is_available() {
     let directory = PrivateOutput::create().expect("create private output");
-    let current = directory.path().join("strata");
+    let current = directory.path().join("arquivis");
     fs::write(&current, b"current executable").expect("write current executable");
 
     let executable = resolve_renderer_executable(

@@ -152,7 +152,7 @@ fn still_open_reason(holding: Holding, mount: &str) -> String {
         )
         .into_owned(),
         (StrataRead | StrataOperation, _) => crate::i18n::tr(
-            "A file in it is still in use by Strata. Try again when its other operation or search ends.",
+            "A file in it is still in use by Arquivis. Try again when its other operation or search ends.",
         ),
         (Unnamed | TheDeleteItself, "cifs") => {
             crate::i18n::tr("A file in it is still open in a program on this or another computer.")

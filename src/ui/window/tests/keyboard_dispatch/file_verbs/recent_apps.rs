@@ -426,7 +426,7 @@ fn open_with_search_hides_recently_used_without_match_and_confirms_selection() {
 }
 
 fn history_path() -> PathBuf {
-    data_file("strata/recent-apps.toml")
+    data_file("arquivis/recent-apps.toml")
 }
 
 #[test]

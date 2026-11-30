@@ -8,7 +8,7 @@ members = ["crates/*"]
 edition = "2024"
 authors = ["LGSE Ltd."]
 license = "MIT"
-repository = "https://github.com/LGSE/strata"
+repository = "https://github.com/HatTuxCode/arquivis"
 
 # Versions shared by the root package and the crates under crates/.
 [workspace.dependencies]
@@ -74,7 +74,7 @@ strata-qa = { version = "0.0.0", path = "crates/strata-qa" }
 strata-test-support = { version = "0.0.0", path = "crates/strata-test-support" }
 
 [package]
-name = "strata"
+name = "arquivis"
 version = "1.2.2"
 edition.workspace = true
 description = "A fast, keyboard-first file manager for Linux"

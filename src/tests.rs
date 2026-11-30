@@ -185,7 +185,7 @@ fn classify_command_line_unlock_volume() {
 fn version_line_is_the_package_name_and_installed_version() {
     let line = version_line();
     assert!(
-        line.starts_with("strata "),
+        line.starts_with("arquivis "),
         "the --version line should start with the package name"
     );
     assert!(

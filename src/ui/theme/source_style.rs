@@ -23,7 +23,7 @@ thread_local! {
     static SOURCE_STYLE_RESOURCE: RefCell<Option<gio::Resource>> = const { RefCell::new(None) };
 }
 
-const SOURCE_STYLE_FOLDER: &str = "/io/github/lgse/Strata/generated/source-styles/";
+const SOURCE_STYLE_FOLDER: &str = "/io/github/hattuxcode/Arquivis/generated/source-styles/";
 
 fn source_style_manager() -> sourceview5::StyleSchemeManager {
     let manager = sourceview5::StyleSchemeManager::default();
@@ -153,7 +153,7 @@ pub(super) fn source_style_scheme_xml(
     let palette = resolved_source_palette(tokens, palette);
     format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
-<style-scheme id="strata-current" _name="Strata Current Theme" version="1.0">
+<style-scheme id="strata-current" _name="Arquivis Current Theme" version="1.0">
   <color name="background" value="{}"/>
   <color name="surface" value="{}"/>
   <color name="text" value="{}"/>

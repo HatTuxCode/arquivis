@@ -19,7 +19,7 @@ use std::{
 use gtk::{gio, gio::prelude::*, glib};
 use serde::Deserialize;
 
-const BACKEND: &str = "org.freedesktop.impl.portal.desktop.strata";
+const BACKEND: &str = "org.freedesktop.impl.portal.desktop.arquivis";
 const DESKTOP: &str = "/org/freedesktop/portal/desktop";
 const FILE_CHOOSER: &str = "org.freedesktop.impl.portal.FileChooser";
 const REQUEST: &str = "org.freedesktop.impl.portal.Request";

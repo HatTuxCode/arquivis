@@ -321,7 +321,7 @@ fn context_hints_follow_the_active_map() {
             assert!(!hints.iter().any(other_ctrl_hint), "{hints:?}");
             assert!(
                 hints.iter().any(|hint| hint == "i"),
-                "the menu shows Strata's label, not GTK's rendering of the accelerator: {hints:?}"
+                "the menu shows Arquivis's label, not GTK's rendering of the accelerator: {hints:?}"
             );
             menu.popdown();
             view.browser().clear_observer();

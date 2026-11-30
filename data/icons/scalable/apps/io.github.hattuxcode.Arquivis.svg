@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Arquivis</title>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4f7f8c"/><stop offset="1" stop-color="#3f6873"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7daea3"/><stop offset="1" stop-color="#6b9ea3"/></linearGradient>
+  </defs>
+  <path d="M8 58a22 22 0 0 1 22-22h62a22 22 0 0 1 16 7l17 19h101a22 22 0 0 1 22 22v112a22 22 0 0 1-22 22H30a22 22 0 0 1-22-22Z" fill="url(#back)"/>
+  <rect x="30" y="80" width="196" height="60" rx="10" fill="#ebdbb2"/>
+  <path d="M8 122a22 22 0 0 1 22-22h196a22 22 0 0 1 22 22v76a22 22 0 0 1-22 22H30a22 22 0 0 1-22-22Z" fill="url(#front)"/>
+  <path d="M10 124a21 21 0 0 1 21-22h194a21 21 0 0 1 21 22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+</svg>

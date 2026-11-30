@@ -294,7 +294,7 @@ fn an_external_root_rename_relocates_every_open_column_and_keeps_the_selection()
     )));
     assert!(
         location_changes(&events.borrow()).is_empty(),
-        "item customizations do not follow changes made outside Strata"
+        "item customizations do not follow changes made outside Arquivis"
     );
     assert_eq!(browser.can_go_back(), could_go_back);
     for old in old_paths {

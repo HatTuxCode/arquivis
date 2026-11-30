@@ -34,7 +34,7 @@ use gtk::{gio, glib, prelude::*};
 
 use ui::UnlockTarget;
 
-const APPLICATION_ID: &str = "io.github.lgse.Strata";
+const APPLICATION_ID: &str = "io.github.hattuxcode.Arquivis";
 const CAIRO_SELECTED_BY_STRATA: &str = "STRATA_CAIRO_SELECTED_BY_STRATA";
 const GVFS_PROBE_ARGUMENT: &str = "--gvfs-probe";
 const GVFS_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -128,7 +128,7 @@ fn restart_for_gtk_environment(
     service_debug: Option<OsString>,
 ) -> gtk::glib::ExitCode {
     let Ok(executable) = std::env::current_exe() else {
-        eprintln!("Unable to locate Strata to restart it");
+        eprintln!("Unable to locate Arquivis to restart it");
         return gtk::glib::ExitCode::FAILURE;
     };
     let mut command = std::process::Command::new(executable);
@@ -152,7 +152,7 @@ fn restart_for_gtk_environment(
             .env(CAIRO_SELECTED_BY_STRATA, "1");
     }
     let error = command.exec();
-    eprintln!("Unable to restart Strata: {error}");
+    eprintln!("Unable to restart Arquivis: {error}");
     gtk::glib::ExitCode::FAILURE
 }
 
@@ -198,7 +198,7 @@ fn run_udiskie_hook(arguments: &[OsString]) -> gtk::glib::ExitCode {
         return gtk::glib::ExitCode::SUCCESS;
     };
     let Ok(executable) = std::env::current_exe() else {
-        eprintln!("Unable to locate the Strata executable");
+        eprintln!("Unable to locate the Arquivis executable");
         return gtk::glib::ExitCode::FAILURE;
     };
     let error = std::process::Command::new(executable)
@@ -340,7 +340,7 @@ fn main() -> gtk::glib::ExitCode {
     }
 
     if let Err(error) = portal_setup::refresh_stale_portal() {
-        tracing::warn!(%error, "could not refresh the stale Strata portal");
+        tracing::warn!(%error, "could not refresh the stale Arquivis portal");
     }
 
     let assets_started = std::time::Instant::now();
@@ -517,7 +517,7 @@ fn handle_command_line(
 /// this one when Strata was already running.
 #[expect(
     unsafe_code,
-    reason = "gio-rs binds printerr_literal only from GLib 2.80, above the 2.72 Strata supports"
+    reason = "gio-rs binds printerr_literal only from GLib 2.80, above the 2.72 Arquivis supports"
 )]
 fn print_command_line_error(cmdline: &gio::ApplicationCommandLine, message: &str) {
     use glib::translate::ToGlibPtr as _;
@@ -543,7 +543,7 @@ fn leave_launch_folder() {
 
 fn install_application_identity() {
     glib::set_prgname(Some(APPLICATION_ID));
-    glib::set_application_name("Strata");
+    glib::set_application_name("Arquivis");
 }
 
 fn install_x11_program_class() {
@@ -646,7 +646,7 @@ fn restart_with_local_vfs_if_gvfs_is_unresponsive() {
         .args(std::env::args_os().skip(1))
         .envs(GIO_FALLBACK_BACKENDS)
         .exec();
-    eprintln!("Unable to restart Strata with local filesystem and volume support: {error}");
+    eprintln!("Unable to restart Arquivis with local filesystem and volume support: {error}");
 }
 
 fn gvfs_probe_marker_path() -> Option<std::path::PathBuf> {

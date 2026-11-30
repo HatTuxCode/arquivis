@@ -810,7 +810,7 @@ fn context(root: &Path) -> SetupContext {
 }
 
 fn executable(root: &Path) -> PathBuf {
-    let path = root.join("bin/strata");
+    let path = root.join("bin/arquivis");
     fs::create_dir_all(path.parent().expect("executable parent")).expect("executable directory");
     fs::write(&path, b"binary").expect("executable file");
     fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).expect("executable permissions");

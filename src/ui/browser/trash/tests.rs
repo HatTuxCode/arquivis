@@ -354,7 +354,7 @@ fn unsupported_trash_fallback_explains_and_focuses_cancel() {
                     (
                         "Delete without Trash",
                         "Delete 2 items",
-                        "These items will be deleted without using Trash. Strata can't undo this; whether they can be recovered depends on the storage provider.",
+                        "These items will be deleted without using Trash. Arquivis can't undo this; whether they can be recovered depends on the storage provider.",
                     )
                 } else {
                     (

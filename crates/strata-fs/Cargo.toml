@@ -61,4 +61,6 @@ strata-core = { workspace = true, features = ["test-support"] }
 strata-preview = { workspace = true, features = ["test-support"] }
 strata-test-support.workspace = true
 cairo-rs.workspace = true
+hex.workspace = true
 resvg.workspace = true
+sha2.workspace = true

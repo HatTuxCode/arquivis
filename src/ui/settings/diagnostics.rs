@@ -520,7 +520,7 @@ fn sentence(finding: &Finding) -> &'static str {
         Finding::RarExcluded => "This build doesn't include RAR support.",
         Finding::GvfsRunning => "GVfs is running.",
         Finding::GvfsBypassed => {
-            "This session uses local files only because GVfs didn't respond when Strata started. Trash, network locations and devices are unavailable until Strata restarts with GVfs working."
+            "This session uses local files only because GVfs didn't respond when Arquivis started. Trash, network locations and devices are unavailable until Arquivis restarts with GVfs working."
         }
         Finding::GvfsMissing => {
             "GVfs isn't running, so trash, network locations and devices are unavailable."
@@ -549,7 +549,7 @@ fn sentence(finding: &Finding) -> &'static str {
         }
         Finding::ServiceAvailable => "The service is available.",
         Finding::PortalMissing => {
-            "xdg-desktop-portal isn't available, so Strata can't provide file dialogs to other apps."
+            "xdg-desktop-portal isn't available, so Arquivis can't provide file dialogs to other apps."
         }
         Finding::SecretServiceMissing => {
             "No Secret Service provider, such as GNOME Keyring or KWallet, is available, so passwords for encrypted drives can't be remembered."
@@ -657,7 +657,7 @@ fn report(
     manager: Option<PackageManager>,
 ) -> String {
     let tr = crate::i18n::tr;
-    let mut lines = vec![tr("Strata diagnostics")];
+    let mut lines = vec![tr("Arquivis diagnostics")];
     lines.extend(environment.iter().map(|(label, value)| field(label, value)));
     for (group, ids) in GROUPS {
         lines.push(String::new());
