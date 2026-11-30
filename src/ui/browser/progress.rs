@@ -296,6 +296,12 @@ impl FileProgressState {
         if self.transfer_cancel_requested.get() {
             view.status.set_text(&crate::i18n::tr("Stopping…"));
             view.indeterminate.set(true);
+        } else if total == crate::services::ARCHIVE_PERCENT_TOTAL {
+            view.status
+                .set_text(&crate::i18n::percent(completed.min(100)));
+            view.indeterminate.set(false);
+            view.progress
+                .set_fraction(completed.min(100) as f64 / 100.0);
         } else if completed == 0 {
             view.status
                 .set_text(&crate::i18n::tr(self.archive_preparing_status(total)));

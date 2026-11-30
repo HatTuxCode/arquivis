@@ -385,7 +385,7 @@ fn members_without_a_usable_mode_keep_the_default_permissions() -> Result<(), Bo
         Decoder::new(format).extract(&archive, &destination)?;
 
         let after = now_seconds()?;
-        let extracted = destination.join("plain.txt");
+        let extracted = destination.join("plain/plain.txt");
         if format == ArchiveFormat::Zip {
             // The DOS default (1980-01-01 local) is a stored time.
             let dos_default = glib::DateTime::from_local(1980, 1, 1, 0, 0, 0.0)?.to_unix();

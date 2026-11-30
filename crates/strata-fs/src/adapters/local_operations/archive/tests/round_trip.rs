@@ -93,7 +93,7 @@ fn round_trip(format: ArchiveFormat) -> Result<(), Box<dyn Error>> {
     let events = run_extraction(extract_request(2, &archive, &extracted));
 
     expect_extracted_as(&events, "source");
-    let output = extracted.join("source");
+    let output = extracted.join("source/source");
     if with_link {
         expect_link_restored(&output, &context)?;
     }
@@ -185,10 +185,10 @@ fn an_extraction_reports_what_it_renamed_and_left_out_before_it_ends() -> Result
 {
     let _serial = serial()?;
     for (format, name, damaged, output) in [
-        (ArchiveFormat::TarGz, "venv.tar.gz", false, ""),
+        (ArchiveFormat::TarGz, "venv.tar.gz", false, "venv"),
         (ArchiveFormat::TarGz, "venv.tar.gz", true, "venv"),
-        (ArchiveFormat::Zip, "venv.zip", false, ""),
-        (ArchiveFormat::SevenZ, "venv.7z", false, ""),
+        (ArchiveFormat::Zip, "venv.zip", false, "venv"),
+        (ArchiveFormat::SevenZ, "venv.7z", false, "venv"),
     ] {
         let root = tempfile::tempdir()?;
         let archive = root.path().join(name);

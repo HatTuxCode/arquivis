@@ -868,11 +868,25 @@ pub(super) fn mounts_without_listed_volumes(
     monitor: &gio::VolumeMonitor,
     volumes: &[gio::Volume],
 ) -> Vec<gio::Mount> {
+    let table = std::fs::read("/proc/self/mountinfo")
+        .ok()
+        .map(crate::adapters::MountTable::parse);
     monitor
         .mounts()
         .into_iter()
         .filter(|mount| MountListing::of(mount, volumes).has_own_row())
+        .filter(|mount| {
+            let root = mount.root();
+            !root.is_native() || root.path().is_none_or(|path| {
+                table.as_ref().is_none_or(|table| !missing_disk_mount(table, &path))
+            })
+        })
         .collect()
+}
+
+fn missing_disk_mount(table: &crate::adapters::MountTable, path: &std::path::Path) -> bool {
+    table.mount_point_for(path) == Some(path)
+        && table.source_for(path) == Some(std::path::Path::new("<missing disk>"))
 }
 
 fn local_device_roots(

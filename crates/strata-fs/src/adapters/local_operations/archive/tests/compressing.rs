@@ -118,10 +118,15 @@ fn compression_conflict_choices_preserve_or_replace_the_destination() -> Result<
         )));
         let extracted = destination.join(format!("kept-{suffix}"));
         fs::create_dir(&extracted)?;
-        extract_zip(&destination.join(expected_name), &extracted)?;
+        extract_zip(&destination.join(&expected_name), &extracted)?;
         expect_contents(
             &[
-                (extracted.join("source.txt"), b"replacement"),
+                (
+                    extracted
+                        .join(super::super::destination::archive_stem(&expected_name))
+                        .join("source.txt"),
+                    b"replacement",
+                ),
                 (archive.clone(), b"original"),
             ],
             "kept both",
@@ -141,7 +146,10 @@ fn compression_conflict_choices_preserve_or_replace_the_destination() -> Result<
     fs::create_dir(&extracted)?;
     assert_eq!(
         extract_zip(&archive, &extracted)?,
-        Some("source.txt".to_owned())
+        Some(
+            super::super::destination::archive_stem(archive.file_name().unwrap().to_str().unwrap())
+                .to_owned()
+        )
     );
     expect_original_mode(&archive)?;
     assert!(stages(&destination, COMPRESSION_STAGE)?.is_empty());
@@ -260,7 +268,7 @@ fn an_archive_that_replaced_an_original_it_cannot_remove_completes_and_reports_i
     fs::create_dir(&extracted)?;
     assert_eq!(
         extract_zip(&destination.join("existing.zip"), &extracted)?,
-        Some("source.txt".to_owned())
+        Some("existing".to_owned())
     );
     expect_kept_original(&kept_items(&events, OperationRequestId(4)), &kept_original)
 }
@@ -281,7 +289,7 @@ fn decode_into(
             extract_7z_from_reader(
                 fs::File::open(archive)?,
                 extracted,
-                "archive",
+                archive.file_name().unwrap().to_str().unwrap(),
                 sevenz_rust2::Password::empty(),
                 &progress,
                 &never_cancelled(),
@@ -292,7 +300,7 @@ fn decode_into(
             extract_tar(
                 archive,
                 extracted,
-                "archive",
+                archive.file_name().unwrap().to_str().unwrap(),
                 format == ArchiveFormat::TarGz,
                 &progress,
                 &never_cancelled(),
@@ -336,7 +344,10 @@ fn every_compression_format_commits_a_readable_archive() -> Result<(), Box<dyn E
         let extracted = destination.join(format!("extracted-{base}"));
         fs::create_dir(&extracted)?;
         decode_into(&archive, &extracted, format)?;
-        assert_eq!(fs::read(extracted.join("source.txt"))?, b"contents");
+        assert_eq!(
+            fs::read(extracted.join(&base).join("source.txt"))?,
+            b"contents"
+        );
         assert_eq!(
             fs::metadata(&archive)?.permissions().mode() & 0o777,
             expected_mode

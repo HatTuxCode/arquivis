@@ -32,16 +32,16 @@ leave it behind; it holds nothing the archive does not, and the folder's
 offers to delete it. When the archive has been read, Strata publishes the
 folder:
 
-- A single top-level entry is moved up into the destination under its own
-  name. It is renamed to `name (2)`, `name (3)` and so on only if the
-  destination already has an entry with that name, including a symlink or
-  special file, which is never followed or replaced.
-- Several top-level entries stay together in a folder named after the archive
-  without its extension, such as `photos/` for `photos.zip`. If that name is
-  taken, the folder becomes `photos (1)/`, `photos (2)/` and so on. Entries
-  inside the folder keep the archive's names, even when the destination
-  already has an entry with the same name; only duplicates within the archive,
-  and names the destination cannot store (below), are renamed.
+- Every extraction stays inside a folder named after the archive without its
+  extension, such as `photos/` for `photos.zip`, including archives with a single
+  file or an existing root folder. If that name is taken, the folder becomes
+  `photos (1)/`, `photos (2)/` and so on. Extract here creates it beside the
+  archive; Extract to creates it in the chosen destination.
+- RAR extraction uses the installed `7z` in a sandbox, with native percentage
+  progress and cancellation. All matching `.part1.rar` or `.part.1.rar` volumes
+  must be in one directory. Selecting a later volume starts at part 1. The folder
+  name omits the part number. Passwords are passed through stdin, not command-line
+  arguments. If 7z is unavailable the native RAR backend remains the fallback.
 - If extraction fails or is cancelled after writing a file, everything written
   so far stays in the archive-named folder, even if it is a single entry. The
   error message ends with ``Extracted entries remain in `<folder>`.``, and the
@@ -87,8 +87,7 @@ staging folder holding the output.
 
 Partial output from any other failed attempt stays in its own folder, so a
 retry never merges into it. An archive with several top-level entries is
-extracted into the next numbered folder; a single entry lands in the
-destination under its own name, as usual.
+extracted into the next numbered folder; a single entry also stays inside its archive-named folder.
 
 `.tar.gz` archives are read to the end of the gzip stream, including every
 gzip member that parallel compressors such as pigz write, so each member's

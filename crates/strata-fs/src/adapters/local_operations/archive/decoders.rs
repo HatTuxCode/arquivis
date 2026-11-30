@@ -350,6 +350,7 @@ pub(super) fn extract_zip_from_archive(
     report: &mut TransferReport,
 ) -> Result<ArchiveOutcome<Option<String>>, ArchiveError> {
     let mut session = ExtractionSession::open(dest_dir, archive_name, progress, cancelled, report)?;
+    session.wrap_single_root();
     if let Some(claimed) = archive.decompressed_size() {
         session.preflight_claimed_size(claimed)?;
     }
@@ -422,6 +423,7 @@ pub(super) fn extract_tar(
     report: &mut TransferReport,
 ) -> Result<ArchiveOutcome<Option<String>>, ArchiveError> {
     let mut session = ExtractionSession::open(dest_dir, archive_name, progress, cancelled, report)?;
+    session.wrap_single_root();
     session.record_hard_link_targets();
     let file = std::fs::File::open(archive_path).map_err(|error| archive_io_failed(&error))?;
     let reader = if gzip {
@@ -537,6 +539,7 @@ pub(super) fn extract_7z_from_reader(
     report: &mut TransferReport,
 ) -> Result<ArchiveOutcome<Option<String>>, ArchiveError> {
     let mut session = ExtractionSession::open(dest_dir, archive_name, progress, cancelled, report)?;
+    session.wrap_single_root();
     let password_supplied = !password.is_empty();
     let mut archive =
         sevenz_rust2::ArchiveReader::new(reader, password).map_err(sevenz_decode_error)?;

@@ -106,8 +106,13 @@ fn assert_zip_extracts(
     contents: &[u8],
 ) -> Result<(), Box<dyn Error>> {
     let destination = tempfile::tempdir()?;
-    Decoder::with_password(ArchiveFormat::Zip, password).extract(archive, destination.path())?;
-    assert_eq!(fs::read(destination.path().join(name))?, contents);
+    let folder = Decoder::with_password(ArchiveFormat::Zip, password)
+        .extract(archive, destination.path())?
+        .expect("archive folder");
+    assert_eq!(
+        fs::read(destination.path().join(folder).join(name))?,
+        contents
+    );
     Ok(())
 }
 
@@ -246,7 +251,7 @@ fn wrong_password_for_content_encrypted_7z_is_retryable() -> Result<(), Box<dyn 
         &mut TransferReport::default(),
     )?)?;
     assert_eq!(
-        fs::read(correct_destination.path().join("document.txt"))?,
+        fs::read(correct_destination.path().join("archive/document.txt"))?,
         b"private contents"
     );
     Ok(())

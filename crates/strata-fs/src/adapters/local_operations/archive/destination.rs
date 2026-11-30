@@ -8,7 +8,7 @@ use std::{
     ffi::{OsStr, OsString},
     iter,
     os::{
-        fd::{AsFd, BorrowedFd, OwnedFd},
+        fd::{AsFd, AsRawFd, BorrowedFd, OwnedFd},
         unix::ffi::OsStrExt,
     },
     path::{Path, PathBuf},
@@ -205,6 +205,18 @@ pub(super) fn archive_stem(archive_name: &str) -> &str {
                 .then(|| &archive_name[..archive_name.len() - suffix.len()])
         })
         .unwrap_or(archive_name);
+    let stem = if lower.ends_with(".rar") {
+        stem.to_ascii_lowercase()
+            .rfind(".part")
+            .and_then(|index| {
+                let number = stem[index + 5..].trim_start_matches('.');
+                (!number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit()))
+                    .then_some(&stem[..index])
+            })
+            .unwrap_or(stem)
+    } else {
+        stem
+    };
     if stem.trim_matches('.').is_empty() {
         archive_name
     } else {
@@ -219,6 +231,14 @@ pub(super) struct ExtractionDestination {
 }
 
 impl ExtractionDestination {
+    /// Refers to the pinned directory even if a browsed path is replaced.
+    pub(super) fn pinned_path(&self) -> PathBuf {
+        PathBuf::from(format!(
+            "/proc/{}/fd/{}",
+            std::process::id(),
+            self.root.as_raw_fd()
+        ))
+    }
     /// Opens `path` as a directory. Ordinary symlinks along the path are
     /// resolved, since users browse symlinked folders, but the resolved
     /// directory is pinned so later replacement of any component cannot

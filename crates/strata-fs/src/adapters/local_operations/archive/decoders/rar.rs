@@ -34,6 +34,7 @@ pub(in crate::adapters::local_operations::archive) fn extract_rar(
     report: &mut TransferReport,
 ) -> Result<ArchiveOutcome<Option<String>>, ArchiveError> {
     let mut session = ExtractionSession::open(dest_dir, archive_name, progress, cancelled, report)?;
+    session.wrap_single_root();
     // The stream's callback errors carry only text; retain the structured kind separately.
     let mut member_error = None;
     let outcome = stream_rar(

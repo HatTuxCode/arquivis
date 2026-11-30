@@ -39,7 +39,9 @@ impl FileProgressState {
             compact
                 .count
                 .set_text(&format!("{total_text}/{total_text}"));
-            compact.count.set_visible(total > 0);
+            compact
+                .count
+                .set_visible(total > 0 && total != crate::services::ARCHIVE_PERCENT_TOTAL);
             compact.completed(title);
         }
         self.dismiss_file_operation_progress();

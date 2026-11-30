@@ -4,6 +4,36 @@
 
 use super::*;
 
+#[test]
+fn sevenzip_both_extraction_destinations_publish_a_folder_for_all_rar_volumes()
+-> Result<(), Box<dyn Error>> {
+    let _serial = serial()?;
+    let root = tempfile::tempdir()?;
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/rar/multipart");
+    for number in 1..=3 {
+        fs::copy(
+            source.join(format!("sample.part{number}.rar")),
+            root.path().join(format!("sample.part.{number}.rar")),
+        )?;
+    }
+    let archive = root.path().join("sample.part.1.rar");
+    let chosen = root.path().join("chosen");
+    fs::create_dir(&chosen)?;
+    for destination in [root.path(), chosen.as_path()] {
+        let events = run_extraction(extract_request(100, &archive, destination));
+        expect_extracted_as(&events, "sample");
+        assert_eq!(
+            fs::metadata(destination.join("sample/LibarchiveAddingTest.html"))?.len(),
+            20111
+        );
+        assert!(!destination.join("LibarchiveAddingTest.html").exists());
+        assert!(
+            matches!(events.last(), Some(OperationEvent::Extracted { created, .. }) if created == &[Location::local(destination.join("sample"))])
+        );
+    }
+    Ok(())
+}
+
 fn expect_listings(expected: &[(PathBuf, &[&str])], context: &str) -> Result<(), Box<dyn Error>> {
     for (folder, names) in expected {
         assert_eq!(
@@ -75,7 +105,7 @@ fn spilled_members_bundle_under_the_archive_stem() -> Result<(), Box<dyn Error>>
 }
 
 #[test]
-fn single_root_extraction_lands_verbatim() -> Result<(), Box<dyn Error>> {
+fn single_root_extraction_always_stays_inside_archive_folder() -> Result<(), Box<dyn Error>> {
     let _serial = serial()?;
     let root = tempfile::tempdir()?;
     let destination = root.path().join("destination");
@@ -84,28 +114,28 @@ fn single_root_extraction_lands_verbatim() -> Result<(), Box<dyn Error>> {
     let archive = root.path().join("note.zip");
     write_zip_stored(&archive, &[("readme.txt", b"hi")])?;
     let events = run_extraction(extract_request(2, &archive, &destination));
-    expect_extracted_as(&events, "readme.txt");
-    assert_eq!(fs::read(destination.join("readme.txt"))?, b"hi");
-    assert!(!destination.join("note").exists());
+    expect_extracted_as(&events, "note");
+    assert_eq!(fs::read(destination.join("note/readme.txt"))?, b"hi");
+    assert!(destination.join("note").is_dir());
 
     let archive = root.path().join("foldered.zip");
     write_zip_stored(&archive, &[("folder/a.txt", b"a"), ("folder/b.txt", b"b")])?;
     let events = run_extraction(extract_request(3, &archive, &destination));
-    expect_extracted_as(&events, "folder");
-    assert_eq!(fs::read(destination.join("folder/a.txt"))?, b"a");
-    assert!(!destination.join("foldered").exists());
+    expect_extracted_as(&events, "foldered");
+    assert_eq!(fs::read(destination.join("foldered/folder/a.txt"))?, b"a");
+    assert!(destination.join("foldered").is_dir());
 
     let archive = root.path().join("note.zip");
     let events = run_extraction(extract_request(4, &archive, &destination));
-    expect_extracted_as(&events, "readme (2).txt");
+    expect_extracted_as(&events, "note (1)");
     expect_contents(
         &[
-            (destination.join("readme.txt"), b"hi"),
-            (destination.join("readme (2).txt"), b"hi"),
+            (destination.join("note/readme.txt"), b"hi"),
+            (destination.join("note (1)/readme.txt"), b"hi"),
         ],
         "extracted again",
     )?;
-    assert!(!destination.join("note").exists());
+    assert!(destination.join("note").is_dir());
     assert_eq!(destination.read_dir()?.count(), 3);
     Ok(())
 }
@@ -127,7 +157,7 @@ fn extraction_reports_published_locations_for_undo() -> Result<(), Box<dyn Error
     };
     assert_eq!(
         created.as_slice(),
-        &[Location::local(destination.join("readme (2).txt"))],
+        &[Location::local(destination.join("note"))],
         "undo must target the published rename, not the pre-existing file"
     );
     assert_eq!(fs::read(destination.join("readme.txt"))?, b"original");

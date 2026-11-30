@@ -29,7 +29,7 @@ fn every_decoder_shares_nesting_conflicts_and_progress() -> Result<(), Box<dyn E
 
         assert_eq!(
             decoder.extract(&archive, &destination)?,
-            Some("folder (2)".to_owned()),
+            Some("archive".to_owned()),
             "{format:?}"
         );
         assert_eq!(decoder.progress(), 5, "{format:?}");
@@ -37,12 +37,12 @@ fn every_decoder_shares_nesting_conflicts_and_progress() -> Result<(), Box<dyn E
             &destination,
             &[
                 ("folder/keep.txt", b"original"),
-                ("folder (2)/item.txt", b"contents"),
-                ("folder (2)/nested/zero.txt", b""),
+                ("archive/folder/item.txt", b"contents"),
+                ("archive/folder/nested/zero.txt", b""),
             ],
             "",
         )?;
-        assert!(destination.join("folder (2)/empty").is_dir());
+        assert!(destination.join("archive/folder/empty").is_dir());
     }
     Ok(())
 }
@@ -71,9 +71,9 @@ fn seven_z_extraction_preserves_all_file_contents() -> Result<(), Box<dyn Error>
 
         assert_eq!(
             decoder.extract(&archive_path, &destination)?,
-            Some("folder".to_owned())
+            Some("archive".to_owned())
         );
-        assert_contents(&destination, &entries, "")?;
+        assert_contents(&destination.join("archive"), &entries, "")?;
         assert_eq!(decoder.progress(), entries.len());
     }
     Ok(())
@@ -99,12 +99,15 @@ fn seven_z_extraction_preserves_all_empty_files_and_directories() -> Result<(), 
 
     assert_eq!(
         decoder.extract(&archive_path, &destination)?,
-        Some("folder".to_owned())
+        Some("archive".to_owned())
     );
-    assert!(destination.join("folder/empty").is_dir());
+    assert!(destination.join("archive/folder/empty").is_dir());
     assert_contents(
         &destination,
-        &[("folder/one.txt", b""), ("folder/two.txt", b"")],
+        &[
+            ("archive/folder/one.txt", b""),
+            ("archive/folder/two.txt", b""),
+        ],
         "",
     )?;
     assert_eq!(decoder.progress(), 4);
@@ -244,8 +247,8 @@ fn destination_symlinks_are_never_followed_and_colliding_roots_are_suffixed()
 -> Result<(), Box<dyn Error>> {
     for format in ALL_FORMATS {
         for (name, published, written) in [
-            ("dangling", "dangling (2)", "dangling (2)"),
-            ("redirect/marker", "redirect (2)", "redirect (2)/marker"),
+            ("dangling", "archive", "archive/dangling"),
+            ("redirect/marker", "archive", "archive/redirect/marker"),
         ] {
             let root = tempfile::tempdir()?;
             let destination = root.path().join("destination");
@@ -337,14 +340,14 @@ fn zip_extraction_skips_root_directories_and_preserves_contents() -> Result<(), 
 
         assert_eq!(
             decoder.extract(&archive, &destination)?,
-            Some("hello.txt".to_owned()),
+            Some("root-entry".to_owned()),
             "{context}"
         );
         assert_eq!(decoder.progress(), 1, "{context}");
         assert_contents(
             &destination,
             &[(
-                "hello.txt",
+                "root-entry/hello.txt",
                 b"Hello from a ZIP with a root directory marker.\n",
             )],
             &context,
@@ -374,10 +377,10 @@ fn sevenz_extraction_skips_a_root_directory_and_preserves_contents() -> Result<(
 
     assert_eq!(
         decoder.extract(&archive, &destination)?,
-        Some("hello.txt".to_owned())
+        Some("content".to_owned())
     );
     assert_eq!(decoder.progress(), 1);
-    assert_eq!(fs::read(destination.join("hello.txt"))?, b"hello\n");
+    assert_eq!(fs::read(destination.join("content/hello.txt"))?, b"hello\n");
     Ok(())
 }
 
@@ -433,11 +436,11 @@ fn tar_extraction_skips_pax_global_headers() -> Result<(), Box<dyn Error>> {
 
         assert_eq!(
             decoder.extract(&archive, &destination)?,
-            Some("project".to_owned()),
+            Some("archive".to_owned()),
         );
         assert_eq!(decoder.progress(), 2);
-        assert!(!destination.join("pax_global_header").exists());
-        assert_contents(&destination, &[("project/README", b"hello")], "")?;
+        assert!(!destination.join("archive/pax_global_header").exists());
+        assert_contents(&destination, &[("archive/project/README", b"hello")], "")?;
         assert_entry_count(&destination, 1, "")?;
     }
     Ok(())
@@ -465,9 +468,9 @@ fn highly_compressible_archives_extract_in_every_format() -> Result<(), Box<dyn 
 
         let first_name = decoder.extract(&archive, destination.path())?;
 
-        assert_eq!(first_name.as_deref(), Some("zeros.bin"), "{format:?}");
+        assert_eq!(first_name.as_deref(), Some("zeros.archive"), "{format:?}");
         assert_eq!(
-            fs::metadata(destination.path().join("zeros.bin"))?.len(),
+            fs::metadata(destination.path().join("zeros.archive/zeros.bin"))?.len(),
             SIZE,
             "{format:?} should extract the full member"
         );

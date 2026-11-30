@@ -114,9 +114,13 @@ pub(super) struct ExtractionSession<'a> {
     skipped: Vec<PathBuf>,
     directories: Vec<(PathBuf, MemberMetadata)>,
     report: &'a mut TransferReport,
+    wrap_single_root: bool,
 }
 
 impl<'a> ExtractionSession<'a> {
+    pub(super) fn wrap_single_root(&mut self) {
+        self.wrap_single_root = true;
+    }
     pub(super) fn open(
         destination: &'a Path,
         archive_name: &'a str,
@@ -167,6 +171,7 @@ impl<'a> ExtractionSession<'a> {
             skipped: Vec::new(),
             directories: Vec::new(),
             report,
+            wrap_single_root: false,
         }
     }
 
@@ -491,7 +496,7 @@ impl<'a> ExtractionSession<'a> {
                         reported.add_to(report, |path| destination.join(path));
                         return Ok(ArchiveOutcome::Completed(None));
                     }
-                    [root] => {
+                    [root] if !self.wrap_single_root => {
                         let leaf = directory
                             .publish_single_root(&staging.directory, root)
                             .map_err(|error| staging_kept(&error, &staging))?;

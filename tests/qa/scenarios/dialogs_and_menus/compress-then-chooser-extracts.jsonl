@@ -34,4 +34,4 @@
 {"wait":{"present":{"role":"button","name":"Extract here","within":{"toplevel":"Extract to"}}},"message":"the destination action"}
 {"click":{"role":"button","name":"Extract here","within":{"toplevel":"Extract to"}}}
 {"wait":{"absent":{"toplevel":"Extract to"}},"message":"the destination chooser to close"}
-{"fs":{"path":"unpacked/readme.md","text":"# Fixture\n"},"message":"the chooser action to extract the complete member into the destination"}
+{"fs":{"path":"unpacked/bundle/readme.md","text":"# Fixture\n"},"message":"the chooser action to extract the complete member into the destination"}

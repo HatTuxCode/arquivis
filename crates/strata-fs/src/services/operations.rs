@@ -3,6 +3,9 @@
 #[cfg(test)]
 mod tests;
 
+/// Archive progress expressed as a percentage instead of a member count.
+pub const ARCHIVE_PERCENT_TOTAL: usize = usize::MAX;
+
 use std::{
     any::Any,
     collections::{HashMap, HashSet},

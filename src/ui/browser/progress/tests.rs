@@ -5,6 +5,42 @@ use super::{transfer_progress_status, transfer_rate_status};
 mod minimization;
 
 #[test]
+fn sevenzip_percentage_updates_native_progress_without_a_fake_file_count() {
+    crate::test_support::gtk_test(
+        "ui::browser::progress::tests::sevenzip_percentage_updates_native_progress_without_a_fake_file_count",
+        || {
+            use gtk::prelude::*;
+            use std::rc::Rc;
+            crate::ui::prepare_portal_ui();
+            let view = crate::ui::browser::BrowserView::new(
+                Rc::new(crate::adapters::LocalFileSource),
+                crate::ui::browser::PeekBehavior::default(),
+            );
+            let state = view.state.file_progress();
+            let window = gtk::Window::builder().child(&view.overlay()).build();
+            window.present();
+            view.state.show_file_operation_progress(
+                16,
+                crate::assets::icons::COPY,
+                "Extracting",
+                "Cancelling",
+                Rc::new(|| {}),
+            );
+            state.update_archive_progress(42, crate::services::ARCHIVE_PERCENT_TOTAL);
+            {
+                let current = state.file_progress_view.borrow();
+                let current = current.as_ref().expect("native progress");
+                assert_eq!(current.status.text(), "42%");
+                assert_eq!(current.progress.fraction(), 0.42);
+                assert!(!current.indeterminate.get());
+            }
+            view.state.dismiss_file_operation_progress();
+            window.close();
+        },
+    );
+}
+
+#[test]
 fn transfer_status_tracks_completed_files_and_live_bytes() {
     let (percent, bytes, items, fraction) = transfer_progress_status(
         1,

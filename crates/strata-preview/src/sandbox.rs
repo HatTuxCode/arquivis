@@ -25,6 +25,7 @@ pub mod metadata;
 mod model;
 pub mod raw_metadata;
 pub mod runtime;
+pub mod sevenzip;
 
 mod command;
 mod decoders;

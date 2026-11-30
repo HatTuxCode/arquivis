@@ -10,6 +10,7 @@ mod decoders;
 mod destination;
 mod extraction;
 mod listing;
+mod sevenzip;
 
 #[cfg(any(test, feature = "test-support"))]
 pub use listing::ArchiveListing;
@@ -328,15 +329,27 @@ pub(super) fn extract(request: ExtractRequest, emit: Rc<dyn Fn(OperationEvent)>)
                     "RAR support is disabled in this build.",
                 ))),
                 #[cfg(feature = "rar")]
-                Some(ArchiveFormat::Rar) => extract_rar(
-                    &archive_path,
-                    &dest_dir,
-                    &display_name,
-                    password.as_deref(),
-                    &work_progress,
-                    &work_cancelled,
-                    &mut report,
-                ),
+                Some(ArchiveFormat::Rar) if crate::sandbox::sandbox_tool("7z").is_none() => {
+                    extract_rar(
+                        &archive_path,
+                        &dest_dir,
+                        &display_name,
+                        password.as_deref(),
+                        &work_progress,
+                        &work_cancelled,
+                        &mut report,
+                    )
+                }
+                #[cfg(feature = "rar")]
+                Some(ArchiveFormat::Rar) => sevenzip::extract(sevenzip::Request {
+                    archive: &archive_path,
+                    destination: &dest_dir,
+                    name: &display_name,
+                    password: password.as_deref(),
+                    progress: &work_progress,
+                    total: &work_total,
+                    cancelled: &work_cancelled,
+                }),
                 None => Err(archive_failed(rust_i18n::t!(
                     "Unsupported archive format: %{name}",
                     name = display_name
