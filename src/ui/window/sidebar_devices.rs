@@ -49,25 +49,15 @@ impl SidebarState {
         let mounts = self.mounts_without_volumes(&volumes);
         let password_drives =
             orphaned_password_drives(&volumes, &self.volume_monitor.connected_drives());
-        let listed = volumes
-            .iter()
-            .filter(|volume| !self.hides_volume(volume))
-            .count()
-            + mounts.len()
-            + password_drives.len();
-        if listed == 0 && !device_release::any_pending() {
-            return;
-        }
         if self.widget.first_child().is_some() {
             self.append_separator();
         }
         let section = self.append_devices_section();
+        self.append_system_disk();
         let mut shown = Vec::new();
         let groups = self.device_row_groups(volumes, password_drives, mounts);
-        for (index, group) in groups.into_iter().enumerate() {
-            if index > 0 {
-                self.append_drive_separator();
-            }
+        for group in groups {
+            self.append_drive_separator();
             shown.extend(
                 group
                     .into_iter()

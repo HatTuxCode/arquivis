@@ -192,7 +192,9 @@ pub(super) fn sync_sidebar_button(button: &gtk::Button, rail: bool) {
         return;
     };
     for widget in children(&content) {
-        if let Some(label) = widget.downcast_ref::<gtk::Label>()
+        if widget.has_css_class(super::system_disk::USAGE_CLASS) {
+            widget.set_visible(!rail);
+        } else if let Some(label) = widget.downcast_ref::<gtk::Label>()
             && !label.has_css_class("sidebar-keycap")
         {
             sync_rail_label(button, label, rail);

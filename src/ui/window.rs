@@ -48,6 +48,7 @@ mod sidebar_sections;
 mod sidebar_trash;
 mod sidebar_view;
 mod sidebar_width;
+mod system_disk;
 mod unlock_argument;
 mod volume_password;
 

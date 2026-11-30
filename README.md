@@ -18,6 +18,7 @@ Gerenciador de arquivos rápido e orientado ao teclado para Linux (GTK 4, Waylan
 | Progresso da extração de RAR | Por itens | Em porcentagem |
 | Pasta ao extrair | Um único item na raiz é extraído sem pasta nova | Sempre cria uma pasta com o nome do arquivo compactado |
 | Discos desconectados | Montagens `<missing disk>` podem aparecer | Ocultas da lista de dispositivos |
+| Disco do sistema | Não aparece na barra lateral | Linha "Sistema" com espaço ocupado e total |
 | Nome e ícone | Strata | Arquivis, com uma pasta azul |
 | ID do aplicativo | `io.github.lgse.Strata` | `io.github.hattuxcode.Arquivis` |
 | Programa e dados | `strata`, `~/.config/strata` | `arquivis`, `~/.config/arquivis` |

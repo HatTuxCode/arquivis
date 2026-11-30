@@ -2472,6 +2472,11 @@ scrollbar.horizontal > range > trough > slider {
   color: @strata_border;
 }
 
+.sidebar-usage {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
 .sidebar-device {
   border-radius: 6px;
   min-width: 0;
