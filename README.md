@@ -4,18 +4,24 @@
 
 Gerenciador de arquivos rápido e orientado ao teclado para Linux (GTK 4, Wayland).
 
-O Arquivis é uma versão modificada do [Strata](https://github.com/LGSE/strata)
-1.2.2, da LGSE Ltd. Não é um lançamento oficial do Strata nem é mantido por
-seus autores; problemas desta versão devem ser relatados aqui.
+> **Baseado no [Strata](https://github.com/LGSE/strata) 1.2.2**, criado pela LGSE Ltd.
+> e distribuído sob a licença MIT. O Arquivis é uma versão modificada e independente:
+> não é um lançamento oficial do Strata nem é mantido por seus autores. O mérito do
+> projeto é deles; problemas desta versão devem ser relatados aqui.
 
 ## Diferenças em relação ao Strata
 
-- Extração de RAR (inclusive em várias partes) pelo 7-Zip, isolado com bubblewrap,
-  com progresso em porcentagem e cancelamento. Sem o `7z`, usa o UnRAR embutido.
-- A extração sempre cria uma pasta com o nome do arquivo compactado.
-- Montagens de discos desconectados não aparecem na lista de dispositivos.
-- Nome, ícone, ID (`io.github.hattuxcode.Arquivis`) e pastas de configuração próprios.
-- Atualizador embutido desligado, pois ele instalaria o Strata original.
+| | Strata 1.2.2 | Arquivis |
+|---|---|---|
+| Extração de RAR | UnRAR embutido | 7-Zip isolado com bubblewrap; sem o `7z`, usa o UnRAR embutido |
+| RAR em várias partes | Sem descrição na documentação | Reúne `.partN.rar` e `.part.N.rar` a partir de qualquer parte |
+| Progresso da extração de RAR | Por itens | Em porcentagem |
+| Pasta ao extrair | Um único item na raiz é extraído sem pasta nova | Sempre cria uma pasta com o nome do arquivo compactado |
+| Discos desconectados | Montagens `<missing disk>` podem aparecer | Ocultas da lista de dispositivos |
+| Nome e ícone | Strata | Arquivis, com uma pasta azul |
+| ID do aplicativo | `io.github.lgse.Strata` | `io.github.hattuxcode.Arquivis` |
+| Programa e dados | `strata`, `~/.config/strata` | `arquivis`, `~/.config/arquivis` |
+| Atualizador embutido | Ligado por padrão | Desligado, pois instalaria o Strata original |
 
 As ações personalizadas continuam compatíveis: variáveis `STRATA_ACTION_*`, o
 módulo `strata_actions` e as cores `@strata_*` do `style.css` mantêm o nome.
